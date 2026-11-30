@@ -29,8 +29,8 @@ list:
   footnote: "* equally contributed first authors  ·  † corresponding author  ·  Author names in the lab are listed as published. Preprints are listed once submitted."
   empty: No publications match this filter yet.
   reset: Reset
-  # Count under each year. {n} is replaced; the first form is used for exactly one paper.
-  perYear: ["{n} paper", "{n} papers"]
+  # Count under each year. {n} is replaced; the first form is used for exactly one item.
+  perYear: ["{n} item", "{n} items"]
 
 labels:
   selectedBadge: Selected
