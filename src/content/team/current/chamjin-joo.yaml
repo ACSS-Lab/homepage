@@ -3,5 +3,12 @@ name: Chamjin Joo
 nameKo: 주참진
 role: phd
 joined: 2027-03
+topics:
+  - RL
+  - StochCtrl
+  - Dynamics
 representative: false
-email: oscar331@kaist.ac.kr
+email: chamjin.joo@kaist.ac.kr
+photo: /images/team/2_chamjin.webp
+links:
+  linkedin: https://www.linkedin.com/in/chamjinjoo/
