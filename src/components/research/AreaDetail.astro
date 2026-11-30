@@ -29,7 +29,7 @@ const letter = (index: number) => `${String.fromCharCode(65 + index)}.`;
           <h3 class="sub-title">{sub.title}</h3>
 
           <div class="label">{labels.problem}</div>
-          <div class="text problem">
+          <div class="text">
             <p data-lang="en">{sub.problem.en}</p>
             <p data-lang="ko" lang="ko">{sub.problem.ko}</p>
           </div>
@@ -119,10 +119,6 @@ const letter = (index: number) => `${String.fromCharCode(65 + index)}.`;
 
   .text p[lang='ko'] {
     line-height: 1.75;
-  }
-
-  .problem p {
-    color: var(--gray-700);
   }
 
   .chips {
