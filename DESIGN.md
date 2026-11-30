@@ -224,7 +224,7 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 ### Contact page
 - The only page without a dark banner: a plain `--fs-h1` title with a rule. Below, titled bands (`132px` label rail + content) separated by `--gray-300` rules.
 - **Track cards**: white `--radius-lg` cards, two visible at a time (one below `md`), in a carousel (bar dots left, round 44px `--gray-100` arrow buttons right; arrows dim to 40% and disable at the ends). An open track shows an accent badge, a ruled checklist and a "draft this email" text link; a closed one is grayed with a `circle-slash` notice.
-- **Map card**: full-bleed map with floating provider pills (active `--navy-600`). Only the default provider loads with the page; others load on first use.
+- **Map card**: full-bleed Google map embed, lazy-loaded, with no controls of its own.
 - **Address card**: inline EN/KR segmented switch (white active pill on `--gray-100`) and a round copy button whose icon turns into a check for 1.6s.
 
 ### Badges (status)

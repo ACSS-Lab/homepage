@@ -73,7 +73,6 @@ const site = defineCollection({
     address: bilingual,
     map: z.object({
       google: z.object({ embedUrl: z.url().startsWith('https://www.google.com/maps/embed') }),
-      kakao: z.object({ timestamp: z.string().regex(/^\d+$/), key: z.string() }),
     }),
     copyright: z.string(), // rendered as "© <current year> <copyright>"
     credit: z.object({ label: z.string(), url: z.url() }).optional(),
@@ -537,7 +536,7 @@ const pages = defineCollection({
         title: z.string(),
         admin: z.object({ name: z.string(), badge: z.string(), bullets: z.array(z.string()) }),
         office: z.object({ title: z.string(), toggleLabel: z.string(), copyLabel: z.string(), copiedMessage: z.string() }),
-        map: z.object({ frameTitle: z.string().includes('{provider}') }),
+        map: z.object({ frameTitle: z.string() }),
       }),
       collaboration: z.object({
         enabled: z.boolean(),

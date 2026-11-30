@@ -155,7 +155,7 @@ If you're unsure which field takes what, copy the "Ask Claude" prompt below.
   > Add a project "..." funded by ..., 2026.03 to 2029.02, ongoing.
 
 ### 3-7. Change contact info, address, etc.
-- **Site config** — `src/content/site/site.yaml`: lab name, lab/admin email, address (English + Korean), map embeds (Google / Kakao), footer credit. Edit once; the header, footer, and Contact page all follow.
+- **Site config** — `src/content/site/site.yaml`: lab name, lab/admin email, address (English + Korean), Google map embed, footer credit. Edit once; the header, footer, and Contact page all follow.
 - **Ask Claude**:
   > Change the lab email to ... in the site config.
 

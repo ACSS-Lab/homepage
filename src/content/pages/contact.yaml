@@ -37,8 +37,8 @@ visit:
     copyLabel: Copy address
     copiedMessage: Address copied
   map:
-    # {provider} is replaced with Google / Kakao.
-    frameTitle: KAIST E3-2 — {provider} Map
+    # Read by screen readers as the name of the map frame.
+    frameTitle: KAIST E3-2 — Google Map
 # Hidden for now. Set `enabled: true` to show this section at the bottom of the page.
 collaboration:
   enabled: false
