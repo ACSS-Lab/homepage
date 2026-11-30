@@ -38,3 +38,18 @@ const fullTitle = title ? `${title} | ${site.shortName}` : `${site.shortName} | 
     <SiteFooter />
   </body>
 </html>
+
+<style>
+  /* Page shell: a column at least one viewport tall, so on a short page the
+     footer sits on the bottom edge instead of floating under the content. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  main {
+    flex: 1 0 auto;
+  }
+</style>

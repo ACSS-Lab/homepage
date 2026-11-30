@@ -294,6 +294,7 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 
 ### Footer
 - `--navy-900` dark section spanning the full width with the same side padding as the header (`--space-12`, `--gutter` on mobile); lab name/affiliation left, e-mail right, then a ruled line with the copyright and credit. Stacks on mobile. Identical on every page.
+- The page shell (`BaseLayout`) is a column at least one viewport tall and `main` takes the spare height, so on a short page the footer sits on the bottom edge of the window instead of floating under the content.
 
 ---
 
