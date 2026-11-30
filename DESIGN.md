@@ -244,6 +244,7 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
   White surface + `--shadow-sm`, square corners.
   The PI uses the larger featured layout (`--fs-title` name, eyebrow label).
   Below `sm` the photo track narrows to 96px and the PI card stacks its 168px photo, centred, above the text.
+  Below `sm` an aside wider than the text column drops under the name and wraps there.
 - **Link pills**: icon-only `--navy-100` squares (44px tall) that slide open to show their label on hover/focus and fill `--navy-600`. Only links present in the person's data are shown.
 
 ### Filters (Team / Publications)

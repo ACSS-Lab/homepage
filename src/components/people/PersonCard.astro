@@ -193,6 +193,11 @@ const labels = (await getUi()).person;
       flex-wrap: wrap;
     }
 
+    /* A long aside (two visiting periods) drops under the name and wraps there. */
+    .aside {
+      flex-shrink: 1;
+    }
+
     .email {
       overflow-wrap: anywhere;
     }
