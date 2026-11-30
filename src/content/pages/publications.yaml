@@ -6,7 +6,7 @@ title: Publications # browser tab title
 
 hero:
   title: Publications
-  # {accepted} = journal + conference papers, {preprints} = preprints. Replaced with the counts.
+  # {accepted} = books + journal + conference papers, {preprints} = preprints. Replaced with the counts.
   countLine: "{accepted} accepted · {preprints} preprints"
 
 pageSize: 6 # rows loaded at a time while scrolling (2-20)
@@ -41,6 +41,7 @@ labels:
   linkAria: "{label} — {title}"
   # Text on the link chips, by link type
   links:
+    eBook: eBook
     project: Project page
     venue: Venue
     paper: Paper

@@ -7,10 +7,9 @@ year: 2026
 month: 1
 selected: true
 links:
-  - type: project
-    url: https://link.springer.com/book/10.1007/978-981-96-9774-8?as=webp
-    label: eBook
+  - type: eBook
+    url: https://link.springer.com/book/10.1007/978-981-96-9774-8
 figure:
   ratio: 4/3
-  image: /images/publications/linsys_book-1.webp
+  image: /images/publications/linsys_book.webp
   alt: Front cover

@@ -12,7 +12,7 @@ authors: # full names in published order. Mark equal first authors with * and th
   - SooJean Han†
 venue: IEEE Transactions on Robotics # full name; for a patent the number, for a preprint the arXiv id
 venueShort: IEEE T-RO # optional short name, used on compact lists and on the venue link
-type: journal # journal | conference | preprint | patent
+type: journal # book | journal | conference | preprint | patent
 year: 2026
 month: 6 # 1-12; orders papers within a year
 selected: false # true features the paper in the "Selected publications" carousel
@@ -24,7 +24,7 @@ summary: >-
   What the paper does and why it matters, in plain words.
 
 # Optional. Only the links listed here are shown, always in this order:
-# project, venue, paper, slides, video, code. `label` replaces the default chip text.
+# eBook, project, venue, paper, slides, video, code. `label` replaces the default chip text.
 links:
   - { type: eBook, url: "https://example.com/" }
   - { type: project, url: "https://example.com/" }

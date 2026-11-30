@@ -486,7 +486,7 @@ const pages = defineCollection({
         openFigure: z.string().includes('{title}'),
         figureMeta: z.string(),
         linkAria: z.string().includes('{label}'),
-        links: z.object({ project: z.string(), venue: z.string(), paper: z.string(), slides: z.string(), video: z.string(), code: z.string() }),
+        links: z.object({ eBook: z.string(), project: z.string(), venue: z.string(), paper: z.string(), slides: z.string(), video: z.string(), code: z.string() }),
       }),
     }),
     z.object({

@@ -1,6 +1,6 @@
 ---
-// A paper's external links as icon chips, in the fixed order project, venue,
-// paper, slides, video, code. Only links present in the data are shown.
+// A paper's external links as icon chips, in the fixed order eBook, project,
+// venue, paper, slides, video, code. Only links present in the data are shown.
 import Icon from '../ui/Icon.astro';
 import type { IconName } from '../../lib/icons';
 import { publicationLinkTypes } from '../../content.config';
@@ -13,6 +13,7 @@ interface Props {
 
 const { publication, labels } = Astro.props;
 const ICONS: Record<(typeof publicationLinkTypes)[number], IconName> = {
+  eBook: 'book-open',
   project: 'globe',
   venue: 'landmark',
   paper: 'file-text',

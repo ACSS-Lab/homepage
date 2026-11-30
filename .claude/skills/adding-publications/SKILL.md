@@ -20,7 +20,8 @@ Field meanings are in `src/content/publications/_template.yaml`; this skill cove
    Drop template comments that no longer help.
    - `authors` in published order, `*` on equal first authors, `†` on the corresponding author, with full names as printed on the paper (`SooJean Han†`), never initials.
      Ask when the marks are unknown; do not guess.
-   - `type` is journal, conference, preprint or patent.
+   - `type` is book, journal, conference, preprint or patent.
+     A book's `venue` is the publisher.
      A preprint's `venue` is the arXiv id; a patent's is the patent number.
    - `areas`: only codes from `src/content/taxonomy/areas.yaml`.
      Choose from the abstract; when unsure, list the candidates for the user.
@@ -29,7 +30,7 @@ Field meanings are in `src/content/publications/_template.yaml`; this skill cove
      Do not paste the abstract, and leave the field out when there is no abstract to write it from.
    - `selected: false` unless the user asks for the carousel.
    - `links`: only the ones the user gave.
-     DOI goes under `venue`, PDF under `paper`, GitHub under `code`.
+     DOI goes under `venue`, PDF under `paper`, GitHub under `code`, a book's online edition under `eBook`.
 3. Figure: the row shows a placeholder until `figure.image` is set.
    When the user provides an image, put it at `src/assets/images/publications/<id>.png`, then set `image: /images/publications/<id>.png`, a one-sentence `alt` and the `ratio`.
    A short silent `.mp4` loop is allowed in place of the image; never a `.gif`.

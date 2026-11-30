@@ -4,6 +4,7 @@
 // the map under its lucide name.
 
 import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BookOpen from '@lucide/astro/icons/book-open';
 import Check from '@lucide/astro/icons/check';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import ChevronLeft from '@lucide/astro/icons/chevron-left';
@@ -27,6 +28,7 @@ import X from '@lucide/astro/icons/x';
 
 export const icons = {
   'arrow-right': ArrowRight,
+  'book-open': BookOpen,
   check: Check,
   'chevron-down': ChevronDown,
   'chevron-left': ChevronLeft,

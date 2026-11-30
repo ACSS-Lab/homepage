@@ -126,9 +126,9 @@ collections:
         widget: list
         required: false
         summary: '{{fields.type}}: {{fields.url}}'
-        hint: Only the links listed here are shown, always in the order project, venue, paper, slides, video, code.
+        hint: Only the links listed here are shown, always in the order eBook, project, venue, paper, slides, video, code.
         fields:
-          - { name: type, label: Type, widget: select, options: [project, venue, paper, slides, video, code] }
+          - { name: type, label: Type, widget: select, options: [eBook, project, venue, paper, slides, video, code] }
           - { name: url, label: URL, widget: string, pattern: ['^(https?://|/|#|mailto:)', 'Link must start with "/", "#", "http(s)://" or "mailto:"'] }
           - { name: label, label: Label, widget: string, required: false, hint: 'Replaces the default chip text.' }
       - name: figure
