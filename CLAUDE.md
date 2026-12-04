@@ -48,7 +48,11 @@ If `astro dev` shows stale or missing content after a schema change or a branch 
 - Never commit on `main`; it is the deployed site.
   Content-only changes (`src/content/`, `src/assets/images/`) are committed on `dev` and merged into `main` after a passing build, without a pull request.
   Code and design changes are made on a branch off `dev` and reach `dev` through a pull request; `dev` is merged into `main` afterwards.
+  Name that branch `feat/<short-name>` in lowercase with hyphens, for example `feat/gallery-photo-ratio`.
+  `feat` is the only prefix, also for fixes and chores, and the name never contains parentheses.
   Check the current branch before the first commit of a task, and switch or say so if it is the wrong one.
+- Commit messages start with a plain type and a colon: `feat:`, `fix:`, `chore:`, `docs:`, `content:` and the like.
+  Never put a scope in parentheses after the type: write `fix: keep the footer on the bottom edge`, not `fix(layout): ...`.
 - No secrets in files or in chat.
   Keep HTTPS, security headers, spam protection on forms, and pinned, updated dependencies.
 - No emojis in docs, code comments or commit messages.

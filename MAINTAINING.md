@@ -243,7 +243,8 @@ git checkout dev
 ```
 
 **Development work** (new features, design changes, anything under `src/` other than `src/content/`): a pull request is the rule.
-Create a branch from `dev` (for example `feat/mobile-nav`), push it, and open a pull request into `dev` on GitHub.
+Create a branch from `dev`, push it, and open a pull request into `dev` on GitHub.
+Name the branch `feat/<short-name>` in lowercase with hyphens, for example `feat/mobile-nav`; `feat` is the only prefix, also for fixes, and the name has no parentheses.
 Merge it only after `build`, `check` and `guard` pass and the preview looks right.
 Then publish as above by merging `dev` into `main`.
 When you work with Claude, tell it which branch you are on; its own rules in `CLAUDE.md` say the same thing.
