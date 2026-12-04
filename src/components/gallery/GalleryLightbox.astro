@@ -1,5 +1,6 @@
 ---
-// Full-screen photo viewer for one gallery post (scripts/lightbox.ts).
+// Full-screen photo viewer for one gallery post (scripts/lightbox.ts). Each photo
+// is shown whole, at its own aspect ratio, as large as the stage allows.
 import Figure from '../ui/Figure.astro';
 import Icon from '../ui/Icon.astro';
 import Modal from '../ui/Modal.astro';
@@ -164,7 +165,9 @@ const caption = (n: number) => labels.caption.replace('{title}', post.title).rep
     background: var(--on-dark-fill-strong);
   }
 
+  /* The room a photo may take: the frame below is sized in this box's cqw/cqh. */
   .shots {
+    --caption-room: 40px;
     display: flex;
     flex: 1;
     align-items: center;
@@ -172,6 +175,7 @@ const caption = (n: number) => labels.caption.replace('{title}', post.title).rep
     min-width: 0;
     max-width: 1020px;
     height: 100%;
+    container-type: size;
   }
 
   .shot {
@@ -184,15 +188,15 @@ const caption = (n: number) => labels.caption.replace('{title}', post.title).rep
     height: 100%;
   }
 
+  /* The largest box of the photo's own shape that fits the stage above the caption.
+     scripts/lightbox.ts sets --ratio per photo; a placeholder keeps 3:2. */
   .frame {
     display: flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    max-width: 100%;
-    height: 62vh;
-    max-height: calc(100% - 40px);
-    aspect-ratio: 3 / 2;
+    width: min(100cqw, (100cqh - var(--caption-room)) * var(--ratio, 3 / 2));
+    aspect-ratio: var(--ratio, 3 / 2);
     padding: var(--space-6);
     overflow: hidden;
     border-radius: var(--radius-md);
@@ -289,11 +293,12 @@ const caption = (n: number) => labels.caption.replace('{title}', post.title).rep
       right: var(--space-5);
     }
 
+    /* Room for a caption that wraps onto a second line */
+    .shots {
+      --caption-room: 60px;
+    }
+
     .frame {
-      width: 100%;
-      height: auto;
-      max-height: none;
-      aspect-ratio: 3 / 2;
       padding: var(--space-4);
     }
 

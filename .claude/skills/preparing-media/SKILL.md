@@ -30,7 +30,7 @@ A photo uploaded through the web admin (`/admin/`) is converted to WebP and shru
 | publication figure | `publications/<id>.png` (or `.jpg`) | free; set `figure.ratio` | 1400 px or more | yes |
 | project cover | `projects/<id>.jpg` | 16:9 | 1400 px or more | yes |
 | research area card | `research/<file name>.jpg` | roughly 3:2 | 1100 px or more | no |
-| gallery photo | `gallery/<post id>/01.jpg`, `02.jpg`, ... | 3:2 to 4:3 | 2000 px or more | no |
+| gallery photo | `gallery/<post id>/01.jpg`, `02.jpg`, ... | free; the viewer keeps the photo's shape, the cover is a 4:3 crop | 2000 px or more | no |
 | vision figure | `vision/<section id>.jpg` | 3:4 | 640 px or more | no |
 | home hero background | `home/hero.jpg` or `home/hero.mp4` | fills the screen | 2560 px or more | yes |
 

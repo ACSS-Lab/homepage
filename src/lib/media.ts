@@ -75,7 +75,7 @@ export const MEDIA_SLOTS = {
     sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc(100vw - 96px), 512px',
     widths: [512, 768, 1024, 1200, 1600],
   },
-  galleryStage: { sizes: '(max-width: 767px) calc(100vw - 32px), min(93vh, 1020px)', widths: [720, 1080, 1440, 2040] },
+  galleryStage: { sizes: '(max-width: 767px) calc(100vw - 32px), min(calc(100vw - 200px), 1020px)', widths: [720, 1080, 1440, 2040] },
   galleryThumb: { sizes: '84px', widths: [84, 168] },
   visionFigure: {
     sizes: '(max-width: 767px) min(320px, calc(100vw - 32px)), (max-width: 1023px) 220px, 268px',

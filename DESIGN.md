@@ -276,8 +276,10 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 
 ### Gallery
 - Four 4:3 cover cards per row (three below `lg`, two below `md`), borderless: cover (`--radius-sm`, zooms 4.5% on hover while the card lifts 3px), a `--glass` photo-count chip top-right, `--fs-body` 600 title, `--fs-caption` date, neutral tag chips. Tag filter and pagination reuse the Projects parts.
-- **Photo viewer**: the `fullscreen` Modal variant on `--overlay-dark`. Header with title, date and translucent tag chips; a 3:2 stage (`--ph-dark` until the photo exists, `object-fit: cover` after) between 52px round arrows; a caption line; and an 84x56 thumbnail strip where the current thumb has a 2px white border and the rest sit at 50% opacity. Left/right arrow keys step through; photos wrap around.
-  On phones the arrows overlay the photo and the frame fills the width at 3:2.
+- **Photo viewer**: the `fullscreen` Modal variant on `--overlay-dark`.
+  Header with title, date and translucent tag chips; a stage between 52px round arrows where each photo is shown whole at its own aspect ratio, as large as the room allows up to 1020px wide (a `--ph-dark` 3:2 frame until the photo exists); a caption line; and an 84x56 thumbnail strip where the current thumb has a 2px white border and the rest sit at 50% opacity.
+  Left/right arrow keys step through; photos wrap around.
+  On phones the arrows overlay the photo, which fills the width unless it is a portrait that the height limits first.
 
 ### Modal window
 - Native `<dialog>` (`Modal`): white `--radius-lg` card, max 840px / 88vh (below `md`: the viewport minus a `--gutter` on each side), `--shadow-lg`, over an `--overlay` backdrop; pops in (280ms) with a fading backdrop. Escape, focus trapping and focus return come from the browser; page scroll is locked while open; backdrop click closes when the window opts in. A 40px round `--gray-100` close button (lucide `x`) sits top-right.
