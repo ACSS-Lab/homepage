@@ -1,0 +1,26 @@
+title: Uncertainty-Aware Modeling & Control
+subs:
+  - title: Robust & Adaptive Control with Uncertainty Quantification
+    problem:
+      en: Real-world autonomous systems often experience external environment uncertainties and unmodeled dynamics. In particular, when stochastic effects are nonstationary (e.g., highly-dynamic environments, interaction-awareness), many stochastic control algorithms can experience poor adaptability and robustness.
+      ko: '실제 환경의 자율 시스템은 외부 환경의 불확실성과 모델링되지 않은 dynamics를 자주 겪습니다. 특히 stochastic한 영향이 nonstationary할 때(예: 변화가 큰 환경, interaction-awareness가 필요한 상황) 많은 stochastic control 알고리즘은 적응성과 robustness가 크게 떨어집니다.'
+    goal:
+      en: Develop path-planners that are robust and adaptive especially against nonstationary uncertainties, by combining both model-based and data-driven methods. Current methods of investigation include classical set prediction & propagation methods, learning-based OOD detectors (e.g., random network distillation), and online reinforcement learning.
+      ko: 'Model-based 방법과 data-driven 방법을 결합해 특히 nonstationary한 불확실성에 robust하고 adaptive한 path-planner를 개발합니다. 현재 검토 중인 방법으로는 고전적인 set prediction & propagation, learning-based OOD detector(예: random network distillation), online reinforcement learning이 있습니다.'
+    applications:
+      - Fault-tolerant systems
+      - OOD detection for control
+      - Online reinforcement learning
+      - Risk-aware control
+  - title: (Stochastic) Dynamics Modeling for Long-Horizon Prediction
+    problem:
+      en: Accurate one-step predictions do not necessarily remain reliable over long rollouts. For controlled nonlinear systems, models must also capture how changing inputs affect future evolution.
+      ko: 한 step의 예측이 정확하더라도 긴 rollout에서 신뢰성이 유지되는 것은 아닙니다. 제어 입력이 있는 nonlinear 시스템에서는 입력 변화가 미래의 상태 변화에 미치는 영향도 모델에 반영해야 합니다.
+    goal:
+      en: Develop compact, physics-informed models of nonlinear systems that support reliable long-horizon prediction and account for control inputs. Current methods of investigation include generator-based Koopman learning, random Fourier features, and signature-parameterized Koopman control families.
+      ko: Nonlinear 시스템을 위한 compact한 physics-informed 모델을 개발합니다. 이 모델은 신뢰할 수 있는 long-horizon 예측을 지원하고 제어 입력을 반영합니다. 현재 검토 중인 방법에는 generator-based Koopman learning, random Fourier features, signature-parameterized Koopman control family가 있습니다.
+    applications:
+      - Nonlinear dynamics modeling
+      - Long-horizon prediction
+      - Model predictive control
+      - Koopman learning

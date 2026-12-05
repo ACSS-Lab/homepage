@@ -20,20 +20,20 @@ hero:
     ko: 확률적(stochastic) 자율 시스템을 위한 구조적이고 데이터 효율적인 의사결정 기법을 연구합니다. control theory, optimization, modern AI를 결합하면서도 safety, stability, robust adaptation에 대한 이론적 보장을 유지합니다.
   columns:
     - heading:
-        en: Real-world autonomy
-        ko: 실제 환경의 자율성
+        en: Main Settings
+        ko: 주요 환경
       body:
-        en: Limited data, model mismatch, faults, and out-of-distribution (OOD) behavior demand methods that are practically effective and theoretically reliable.
+        en: Limited data, model mismatch, faults, and out-of-distribution (OOD) behavior demand methods that are both practically effective and theoretically reliable.
         ko: 제한된 데이터, 모델 불일치, 고장, out-of-distribution(OOD) 거동을 다루려면 실제로 효과적이면서 이론적으로도 신뢰할 수 있는 방법이 필요합니다.
       cta:
         label: Join Us
         href: /contact/
     - heading:
-        en: Where it applies
+        en: Applications
         ko: 적용 분야
       body:
-        en: Motion planning, distribution shifts and OOD behavior, reinforcement learning, multi-agent and networked systems, and embodied AI.
-        ko: Motion planning, distribution shift와 OOD 거동, reinforcement learning, multi-agent 및 networked systems, embodied AI.
+        en: Motion planning, optimal control, distribution shifts and OOD behavior, reinforcement learning, multi-agent and networked systems, embodied AI, and more.
+        ko: Motion planning, 최적 제어, 분포 변화 및 OOD(분포 외) 상황의 동작, 강화 학습, 다중 에이전트 및 네트워크 시스템, embodied AI 등.
       cta:
         label: Research Areas
         href: /about/research-areas/
@@ -53,5 +53,6 @@ sections:
       en: Some Technical Background
       ko: 기술적 배경
     figure:
+      # image: /images/vision/technical.jpg   (3:4; add once the file exists)
       alt: The spectrum between model-based and model-free methods
       caption: Fig 2.
