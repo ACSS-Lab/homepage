@@ -1,0 +1,8 @@
+title: Manned Internal Decontamination System
+status: done
+agency: Agency for Defense Development (국방과학연구소)
+start: 2024-05
+end: 2026-04
+role: Co-PI
+cover: /images/gallery/manned-internal-decontamination-system/add_diagram-1.webp
+overview: This project contributes to a broader research grant developing robotic systems for indoor reconnaissance and decontamination, with our group focusing on adaptive flight control for a tethered drone connected to a mobile ground robot. The control framework combines adaptive sliding-mode control, thrust compensation, and coordinated winch operation to maintain stable hovering and trajectory tracking despite external disturbances, tether forces, and changing cable loads. Simulation studies evaluate disturbance rejection and coordinated maneuvers, including takeoff, navigation, visual tracking of the ground robot, and landing. This work supports reliable aerial–ground cooperation during decontamination missions and provides a foundation for future tension-aware compliance control.

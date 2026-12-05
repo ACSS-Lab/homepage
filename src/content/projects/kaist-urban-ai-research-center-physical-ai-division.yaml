@@ -1,0 +1,8 @@
+title: KAIST Urban AI Research Center (Physical AI Division)
+status: ongoing
+agency: 'NRF(한국연구재단): Brainpool Program'
+start: 2025-09
+end: 2027-12
+role: Co-PI
+cover: /images/gallery/kaist-urban-ai-research-center-physical-ai-division/kuai_logo.webp
+overview: 'This KAIST-led research grant focuses on combining recent trends in AI, generative models, and related fields for urban smart city and societal applications. Our Physical AI division, in particular, focuses on the robotics side, developing a control-theoretic foundation for understanding and structuring generative AI models for robotic planning and control. It brings together two complementary directions: learning latent dynamical representations that capture physically meaningful system behavior, and developing distribution-level control methods that balance stability with the preservation of multiple viable behaviors (AKA “multimodality"). Together, these directions seek to make learned world models and generative planners both controllable and more interpretable.'

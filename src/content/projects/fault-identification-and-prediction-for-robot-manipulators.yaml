@@ -1,0 +1,8 @@
+title: Fault Identification and Prediction for Robot Manipulators
+status: done
+agency: ETRI (한국전자통신연구원)
+start: 2025-07
+end: 2026-12
+role: Co-PI
+cover: /images/gallery/fault-identification-and-prediction-for-robot-manipulators/etri_rnd.webp
+overview: This project aims to improve the safety and reliability of robotic arm motion planning by predicting potential failures and adapting the robot’s behavior using successful demonstrations, without requiring failure examples. It will develop methods to detect and quantify uncertainty during planned actions, identify tasks with a high likelihood of failure, and request human assistance when the estimated risk exceeds a threshold. New expert demonstrations will then support online fine-tuning, helping the robot handle similar situations more successfully while updating its risk estimates as it learns. The resulting failure prediction and adaptation methods will be evaluated in simulation using robotic manipulation datasets and delivered as an algorithm software library.

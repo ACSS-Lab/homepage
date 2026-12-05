@@ -1,0 +1,8 @@
+title: 'ERC-TRIPS: Trustworthy Distributed Physical Systems (Research Center)'
+status: ongoing
+agency: 'NRF(한국연구재단): ERC(선도연구센터)'
+start: 2026-07
+end: 2033-06
+role: Co-PI
+cover: /images/gallery/erc-trips-trustworthy-distributed-systems-research-center/img_0350.webp
+overview: This research grant brings together a great number of control theorists and control systems engineers of Korea. We aim to establish a unified framework for large networks of robots and other physical agents to cooperate safely and reliably without centralized supervision or a designated leader. It will develop distributed decision-making and control methods that allow diverse agents to organize themselves, coordinate tasks, and sustain operations despite uncertainty, equipment failures, cyberattacks, limited communication, and agents joining or leaving the network. A central approach is to specify the desired collective behavior and systematically design the local interactions needed to achieve it, while integrating safety guarantees, risk assessment, and cryptographic protection. The resulting methods will be validated in the ERC Arena, a planned testbed supporting at least 100 robots operating continuously for over 24 hours, to advance dependable large-scale autonomous systems toward practical deployment.
