@@ -140,10 +140,12 @@ If you're unsure which field takes what, copy the "Ask Claude" prompt below.
   > Add the 2026 New Year party photos to Gallery as event. Date 2026-01-02.
 
 ### 3-5. Post news (Home Highlights)
-- **Highlights** = awards, grants, paper accepts, media mentions.
+- **Highlights** = awards, grants, paper accepts, media mentions, events (a talk, a tutorial, a conference trip) and people news (a thesis defense, a graduation, a new member).
   The home page's Highlights list shows the newest items.
   The web admin calls the collection Highlights; its files are in `news/`.
-- Files: `src/content/news/` — **copy `_template.yaml`**. Required: kind (`paper`/`award`/`grant`/`media`), date. Then either write `title` (+ optional `meta`, `link`) yourself, or point at an existing entry with `publication: <id>` or `project: <id>` and its title and link are used automatically.
+- Files: `src/content/news/` - **copy `_template.yaml`**.
+  Required: kind (`paper`/`award`/`grant`/`media`/`event`/`people`), date.
+  Then either write `title` (+ optional `meta`, `link`) yourself, or point at an existing entry with `publication: <id>` or `project: <id>` and its title and link are used automatically.
 - **Ask Claude**:
   > Add a "Best Paper Award" item to Highlights.
   > Date today, kind award.

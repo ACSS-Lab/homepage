@@ -340,7 +340,7 @@ const notices = defineCollection({
 // news — the home page's Highlights feed. Written by hand, or pointing at a
 // publication / project whose title and link are then used.
 // ----------------------------------------------------------------------------
-export const newsKinds = ['paper', 'award', 'grant', 'media'] as const;
+export const newsKinds = ['paper', 'award', 'grant', 'media', 'event', 'people'] as const;
 
 const news = defineCollection({
   loader: folder('news'),
@@ -419,7 +419,7 @@ const pages = defineCollection({
         title: z.string(),
         count: z.number().int().min(3).max(6).default(6),
         link: cta,
-        kinds: z.object({ paper: z.string(), award: z.string(), grant: z.string(), media: z.string() }),
+        kinds: z.object({ paper: z.string(), award: z.string(), grant: z.string(), media: z.string(), event: z.string(), people: z.string() }),
         selected: z.string(),
         empty: z.string(),
       }),

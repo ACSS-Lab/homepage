@@ -3,7 +3,7 @@
 # The home page's Highlights list shows the newest items.
 
 template: true # hides this file from the web admin; delete this line in a copy you make by hand
-kind: award # paper | award | grant | media
+kind: award # paper | award | grant | media | event (talk, tutorial, conference trip) | people (defense, graduation, new member)
 date: 2026-05-20 # year-month-day (shown as year.month)
 
 # EITHER write the item yourself ...

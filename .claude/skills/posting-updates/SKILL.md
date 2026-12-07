@@ -1,6 +1,6 @@
 ---
 name: posting-updates
-description: Posts a notice, a news item (award, grant, accepted paper, media mention) or a gallery post with photos. Use when the user asks to announce recruiting, a deadline or an open position, add a highlight or award to the home page, or upload event photos to the gallery.
+description: Posts a notice, a news item (award, grant, accepted paper, media mention, event, people news) or a gallery post with photos. Use when the user asks to announce recruiting, a deadline or an open position, add a highlight or award to the home page, or upload event photos to the gallery.
 argument-hint: [notice | news | gallery] [details]
 ---
 
@@ -15,7 +15,7 @@ Order on the site is automatic (newest first), so nothing else changes.
 | the user wants | collection | file name |
 |---|---|---|
 | recruiting, deadline, open position | `src/content/notices/` | `<year>-<topic>.yaml`, e.g. `2026-fall-admissions.yaml` |
-| award, grant, accepted paper, press | `src/content/news/` | `<year>-<venue-or-topic>.yaml`, e.g. `2026-icra-best-paper.yaml` |
+| award, grant, accepted paper, press, talk or conference trip, defense or graduation | `src/content/news/` | `<year>-<venue-or-topic>.yaml`, e.g. `2026-icra-best-paper.yaml` |
 | event photos | `src/content/gallery/` | `<topic>-<year>.yaml`, e.g. `welcome-2026.yaml` |
 
 ## Notice
@@ -27,7 +27,8 @@ When the user says a round has closed, set that notice's `pinned` to false.
 
 ## News
 
-Required: `kind` (paper, award, grant, media), `date`.
+Required: `kind` (paper, award, grant, media, event, people), `date`.
+`event` is a talk, tutorial or conference trip; `people` is a thesis defense, a graduation or a new member.
 When the item is about an existing paper or project, use `publication: <id>` or `project: <id>` and leave `title` and `link` out; they follow automatically.
 Otherwise write `title`, optional `meta` (who, where) and optional `link`.
 

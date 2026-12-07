@@ -33,6 +33,8 @@ highlights:
     award: AWARD
     grant: GRANT
     media: MEDIA
+    event: EVENT
+    people: PEOPLE
   # Appended to a paper's venue when the paper is marked selected
   selected: Selected
   empty: No highlights yet. # shown while there is no news item
