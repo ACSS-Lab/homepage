@@ -86,6 +86,8 @@
 >
 > **Image placeholders**: until a real photo/figure exists, its slot shows the `--ph` stripes (`--ph-dark` on dark surfaces) and nothing else.
 > A placeholder never carries text: no file path, no size, no description of the intended image.
+> The one exception is the wordmark placeholder of publication figures and project covers: `src/assets/placeholder.svg`, the lab's "ACSS" wordmark (Pretendard Bold, as a path) in `--gray-300` on `--gray-100`, centred and scaled to cover the box.
+> The file is an image, so it repeats those two token values as literals; change them there when the tokens change.
 > The slot keeps its final aspect ratio so the layout doesn't shift when the asset arrives.
 >
 > **Media**: every photo, figure and loop renders through `Figure`, which emits an image as WebP at the widths of its named preset (`MEDIA_SLOTS` in `src/lib/media.ts`) with a matching `sizes`, so each box downloads only the variant it needs.

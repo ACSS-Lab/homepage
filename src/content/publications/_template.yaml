@@ -32,7 +32,7 @@ links:
   - { type: paper, url: "https://example.com/paper.pdf" }
   - { type: code, url: "https://example.com/", label: GitHub }
 
-# Optional. Until `image` is set, the row shows a striped placeholder.
+# Optional. Until `image` is set, the row shows the gray "ACSS" placeholder.
 # `image` is a .png/.jpg figure or a short silent .mp4 loop (see MAINTAINING.md 3-1).
 figure:
   ratio: 4/3 # shape of the figure, width/height

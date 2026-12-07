@@ -19,7 +19,7 @@ const { dialogId, label, src, alt, preset, class: className } = Astro.props;
 ---
 
 <button class:list={['fig-btn', className]} type="button" aria-label={label} data-modal-open={dialogId}>
-  <Figure class="fig" src={src} alt={alt} preset={preset} />
+  <Figure class="fig" src={src} alt={alt} preset={preset} placeholder="wordmark" />
   <span class="badge"><Icon name="maximize-2" size={14} /></span>
 </button>
 

@@ -97,7 +97,7 @@ If you're unsure which field takes what, copy the "Ask Claude" prompt below.
 - Required: title, authors (a list of full names, in published order; mark equal first authors with `*` and the corresponding author with `†`), venue, type (`book`/`journal`/`conference`/`preprint`/`patent`), year, month.
 - Optional: `areas` (area codes from 3-9; `[]` until the paper is tagged), `summary` (one or two sentences shown when the row is expanded), `venueShort` (the usual abbreviation such as NeurIPS or CDC, shown in bold in front of the venue), `selected: true` (features it in the Selected publications carousel), `links` (eBook / project / venue / paper / slides / video / code - only the ones you list are shown), `figure` (image, alt text, width/height ratio).
 - Figure: put the image at `src/assets/images/publications/<id>.png` (or a short silent `<id>.mp4` loop), then set `figure.image: /images/publications/<id>.png` and `figure.alt`.
-  Until then the row shows a placeholder.
+  Until then the row shows the gray "ACSS" placeholder (`src/assets/placeholder.svg`).
 - Order is automatic: newest first, by year then month.
 - **Ask Claude**:
   > Add this BibTeX (or DOI) as a Publications entry. Leave Selected off.
@@ -155,6 +155,7 @@ If you're unsure which field takes what, copy the "Ask Claude" prompt below.
 - Required: title, status (`ongoing`/`done`), agency, start and end (`2026-03`; the planned end for an ongoing project), role, overview.
 - `papers` lists publication ids (file names from 3-1); their title, venue and year are pulled in automatically and link to the paper. `[]` if none yet. A wrong id stops the build.
 - Cover (16:9): put it at `src/assets/images/projects/<id>.jpg` (or a short silent `<id>.mp4` loop) and add `cover: /images/projects/<id>.jpg`.
+  Until then the card shows the gray "ACSS" placeholder (`src/assets/placeholder.svg`).
 - Order is automatic: newest start date first. When a project ends, change `status` to `done`.
 - **Ask Claude**:
   > Add a project "..." funded by ..., 2026.03 to 2029.02, ongoing.

@@ -1,7 +1,8 @@
 ---
 // A media slot. Shows the image, or the silent video loop, behind a content
-// path (`/images/...`, see lib/media.ts); until the file exists, a plain striped
-// placeholder with no text in it. The caller sizes the box (width/height or
+// path (`/images/...`, see lib/media.ts); until the file exists, a placeholder:
+// plain stripes, or for publications and projects the gray "ACSS" wordmark of
+// src/assets/placeholder.svg. The caller sizes the box (width/height or
 // aspect-ratio, border-radius) through `class`.
 //
 // An image is emitted as WebP at the widths of its `preset`, with the matching
@@ -19,6 +20,8 @@ interface Props {
   preset: MediaSlot;
   /** `dark` for placeholders on navy surfaces. */
   tone?: 'light' | 'dark';
+  /** What stands in for a missing file: `stripes`, or the `wordmark` image (publication figures, project covers). */
+  placeholder?: 'stripes' | 'wordmark';
   /** `contain` shows the whole image inside the box instead of filling it. */
   fit?: 'cover' | 'contain';
   /** Above the fold: load first, not lazily. */
@@ -31,7 +34,7 @@ interface Props {
   class?: string;
 }
 
-const { src, alt, preset, tone = 'light', fit = 'cover', priority = false, controls = false, preload = 'metadata', class: className, ...rest } = Astro.props;
+const { src, alt, preset, tone = 'light', placeholder = 'stripes', fit = 'cover', priority = false, controls = false, preload = 'metadata', class: className, ...rest } = Astro.props;
 const { sizes, widths } = MEDIA_SLOTS[preset];
 const media = src ? findMedia(src) : undefined;
 // The poster is emitted at the largest width the slot can show.
@@ -50,7 +53,7 @@ const poster = media?.kind === 'video' && media.poster ? (await getImage({ src: 
       )}
     </span>
   ) : (
-    <span class:list={['figure', 'placeholder', tone, className]} role="img" aria-label={alt} {...rest} />
+    <span class:list={['figure', 'placeholder', tone, { wordmark: placeholder === 'wordmark' }, className]} role="img" aria-label={alt} {...rest} />
   )
 }
 
@@ -82,5 +85,10 @@ const poster = media?.kind === 'video' && media.poster ? (await getImage({ src: 
 
   .placeholder.dark {
     background: var(--ph-dark);
+  }
+
+  /* The image fills the box at any ratio and keeps the wordmark centred */
+  .placeholder.wordmark {
+    background: var(--gray-100) url('../../assets/placeholder.svg') center / cover no-repeat;
   }
 </style>

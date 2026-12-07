@@ -28,7 +28,7 @@ const meta = labels.figureMeta.replace('{venue}', pub.venue).replace('{date}', f
       </button>
     </div>
     <div class="box" style={`--ratio: ${pub.figure.ratio}`}>
-      {/* Without a figure the box stays a plain striped placeholder. */}
+      {/* Without a figure the box shows the wordmark placeholder. */}
       {pub.figure.image && <Figure class="fig" src={pub.figure.image} alt={pub.figure.alt ?? ''} preset="pubLightbox" fit="contain" controls />}
     </div>
   </div>
@@ -93,10 +93,11 @@ const meta = labels.figureMeta.replace('{venue}', pub.venue).replace('{date}', f
     overflow: hidden;
     aspect-ratio: var(--ratio);
     border-radius: var(--radius-md);
-    background: var(--ph);
+    background: var(--gray-100) url('../../assets/placeholder.svg') center / cover no-repeat;
   }
 
   .box:has(> .fig) {
+    background: var(--ph);
     padding: 0;
   }
 

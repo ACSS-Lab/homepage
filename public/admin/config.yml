@@ -134,7 +134,7 @@ collections:
       - name: figure
         label: Figure
         widget: object
-        hint: Until an image is set the row shows a striped placeholder.
+        hint: Until an image is set the row shows the gray "ACSS" placeholder.
         fields:
           - { name: ratio, label: Ratio, widget: string, default: '4/3', pattern: ['^\d+/\d+$', 'Write the ratio as width/height, e.g. 4/3'], hint: 'Shape of the figure as width/height.' }
           - name: image
