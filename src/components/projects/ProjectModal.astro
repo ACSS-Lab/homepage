@@ -105,9 +105,11 @@ const ui = await getUi();
     text-wrap: pretty;
   }
 
+  /* Label and value differ in size; they share the baseline of the value's first line. */
   .facts {
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
+    align-items: baseline;
     gap: var(--space-2) var(--space-4);
     margin: var(--space-4) 0 0;
     padding: var(--space-4);

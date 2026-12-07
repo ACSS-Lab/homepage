@@ -98,9 +98,11 @@ const { project, statusLabel, labels, index } = Astro.props;
     transform: scale(1.05);
   }
 
+  /* Label and value differ in size; they share the baseline of the value's first line. */
   .meta {
     display: grid;
     grid-template-columns: 76px minmax(0, 1fr);
+    align-items: baseline;
     gap: 6px var(--space-3);
     margin-top: var(--space-4);
   }

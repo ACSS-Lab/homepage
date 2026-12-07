@@ -285,6 +285,7 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 ### Modal window
 - Native `<dialog>` (`Modal`): white `--radius-lg` card, max 840px / 88vh (below `md`: the viewport minus a `--gutter` on each side), `--shadow-lg`, over an `--overlay` backdrop; pops in (280ms) with a fading backdrop. Escape, focus trapping and focus return come from the browser; page scroll is locked while open; backdrop click closes when the window opts in. A 40px round `--gray-100` close button (lucide `x`) sits top-right.
 - **Project card** (opens the window): white `--radius-lg` card, status `Badge` (`solid` for ongoing), `--fs-lg` title, 16:9 cover (`--radius-md`, zooms 5% on hover while the card lifts 3px with `--shadow-md`), then an uppercase-label / value grid. Two cards per row.
+  In that grid, and in the facts box of the window it opens, each `--fs-caption` label sits on the baseline of the first line of its `--fs-sm` value.
 
 ### Buttons
 - Buttons are links styled by `Button` (`variant`: `primary` | `on-dark`).
