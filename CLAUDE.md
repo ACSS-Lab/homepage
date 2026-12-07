@@ -71,6 +71,10 @@ If `astro dev` shows stale or missing content after a schema change or a branch 
 - Use plain ASCII punctuation only: the hyphen `-`, straight quotes `"` and `'`, three dots `...`.
   No en dash, em dash, curly quotes, ellipsis character, arrows or other typographic symbols.
   Exceptions: characters that are part of content or its notation (Korean text, the `*` and `†` author marks in publications), and code blocks that quote real output.
+- The text the site shows follows the same rule for dashes and quotes.
+  No en dash and no curly quotes in `src/content/`, or in a string that a component or `src/lib/` renders.
+  Write a range with a hyphen (`Feb 2026 - Jun 2026`) and quote with `"` or `'`.
+  Text pasted from a PDF or a word processor usually carries these characters, so replace them before saving.
 - When you edit an older document that does not follow these rules yet, bring the lines you touch into line; do not reformat the rest.
 
 ## Where things are

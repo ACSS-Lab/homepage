@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { alumnus, degreeTitle, labels, index } = Astro.props;
-const years = `${formatMonthYear(alumnus.joined)} – ${formatMonthYear(alumnus.graduated)}`;
+const years = `${formatMonthYear(alumnus.joined)} - ${formatMonthYear(alumnus.graduated)}`;
 const subtitle = [alumnus.nameKo, degreeTitle].filter(Boolean).join(' · ');
 ---
 

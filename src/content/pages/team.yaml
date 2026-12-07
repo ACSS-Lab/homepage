@@ -36,7 +36,7 @@ labels:
   researchInterest: Research interest
   currentAffiliation: Current affiliation
   # Join date on a member card. {date} is replaced with e.g. "Feb 2025".
-  joined: "{date} –"
+  joined: "{date} -"
   incoming: Incoming {date}
   # Term names for interns
   terms:
