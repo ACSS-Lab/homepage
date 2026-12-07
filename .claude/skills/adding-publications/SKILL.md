@@ -23,6 +23,8 @@ Field meanings are in `src/content/publications/_template.yaml`; this skill cove
    - `type` is book, journal, conference, preprint or patent.
      A book's `venue` is the publisher.
      A preprint's `venue` is the arXiv id; a patent's is the patent number.
+   - `venueShort`: the abbreviation people use for a conference or journal (`NeurIPS`, `CDC`, `L-CSS`); the page shows it in bold in front of the full name.
+     Leave it out when there is none (a preprint, a publisher) or when it would repeat `venue`.
    - `areas`: only codes from `src/content/taxonomy/areas.yaml`.
      Choose from the abstract; when unsure, list the candidates for the user.
      Write `areas: []` when there is no abstract to choose from; do not guess from the title.

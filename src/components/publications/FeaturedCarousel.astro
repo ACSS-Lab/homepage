@@ -9,7 +9,7 @@ import AreaChip from '../ui/AreaChip.astro';
 import FigureButton from './FigureButton.astro';
 import LinkChips from './LinkChips.astro';
 import { getUi, type Area, type Publication } from '../../lib/content';
-import { formatMonthName } from '../../lib/format';
+import { formatMonthName, shortVenue } from '../../lib/format';
 
 interface Props {
   publications: Publication[];
@@ -41,6 +41,7 @@ const sortedAreas = (codes: string[]) => [...codes].sort((a, b) => areaOrder.ind
                   <Badge tone="accent">{labels.selectedBadge}</Badge>
                   <Badge>{ui.publicationTypes[pub.type]}</Badge>
                   <span class="venue">
+                    {shortVenue(pub) && <span class="venue-short">{shortVenue(pub)}</span>}{' '}
                     {pub.venue} · {formatMonthName(pub.month, pub.year)}
                   </span>
                 </div>
@@ -139,6 +140,11 @@ const sortedAreas = (codes: string[]) => [...codes].sort((a, b) => areaOrder.ind
   .venue {
     font: 400 var(--fs-meta) / 1.5 var(--font-sans);
     color: var(--gray-500);
+  }
+
+  .venue-short {
+    font-weight: 600;
+    color: var(--ink);
   }
 
   .title {

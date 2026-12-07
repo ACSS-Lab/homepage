@@ -20,5 +20,8 @@ export const isFutureMonth = (yearMonth: string): boolean => yearMonth > new Dat
 /** month 1-12 and a year → `Jun 2026` */
 export const formatMonthName = (month: number, year: number): string => `${MONTHS[month - 1]} ${year}`;
 
+/** A venue's short name (`NeurIPS`), unless it is missing or merely repeats the full name. */
+export const shortVenue = (pub: { venue: string; venueShort?: string }): string | undefined => (pub.venueShort && pub.venueShort !== pub.venue ? pub.venueShort : undefined);
+
 /** `2026-03`, `2029-02` → `2026.03 - 2029.02` */
 export const formatPeriod = (start: string, end: string): string => `${formatYearMonth(start)} - ${formatYearMonth(end)}`;

@@ -257,7 +257,9 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 - Team filters by Degree + area; Publications by Type + area. Both sidebars start with their facet sections collapsed except Team's area section.
 
 ### Selected publications carousel
-- Above the list: one paper per slide in a white `--radius-lg` card with `--shadow-md` — 320px figure left, badges (accent "Selected" + type), venue · date, `--fs-h3` title, authors, area chips and link chips right. Under it, 36px round arrows around progress dots: the current dot stretches to 36px and fills navy over the autoplay interval; hovering the card pauses it. Slides loop; reduced motion stops autoplay (the dot shows a static 40% fill).
+- Above the list: one paper per slide in a white `--radius-lg` card with `--shadow-md` - 320px figure left, badges (accent "Selected" + type), short venue name in `--ink` 600 then venue · date, `--fs-h3` title, authors, area chips and link chips right.
+  Under it, 36px round arrows around progress dots: the current dot stretches to 36px and fills navy over the autoplay interval; hovering the card pauses it.
+  Slides loop; reduced motion stops autoplay (the dot shows a static 40% fill).
 
 ### Figure thumbnails + window
 - Every paper's 4:3 thumbnail is a button (zooms 6% on hover with a `--glass` maximize badge) that opens a 920px card `Modal` showing venue · date, the title, and the figure at its own aspect ratio (`--ph` until the image exists).
@@ -267,7 +269,10 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 
 ### Publication list
 - Year-grouped rows under an "All publications" heading with the author-marker footnote right-aligned. Each year is a sticky `--fs-h1` label with a paper count in a 104px gutter; rows sit on `--gray-300` rules and tint `--gray-100` on hover.
-- A row: meta line (type `Badge`, venue, month/year, "Selected" accent badge, a 28px round chevron that turns navy and flips when open), `--fs-body` 600 title, authors, `AreaChip`s in taxonomy order; a 176px 4:3 figure on the right (below `sm` it moves under the text, centred at up to 260px). Clicking the text expands the summary and the link chips; a row with neither is plain text, with no chevron and nothing to expand. The chips are 36px `--gray-100` pills with a lucide icon per link type, `--navy-600` on hover.
+- A row: meta line (type `Badge`, the venue's short name in `--ink` 600 when it has one, the full venue, month/year, "Selected" accent badge, a 28px round chevron that turns navy and flips when open), `--fs-body` 600 title, authors, `AreaChip`s in taxonomy order; a 176px 4:3 figure on the right (below `sm` it moves under the text, centred at up to 260px).
+  The meta line flows like text: a long venue wraps in place under the badge, the month/year never splits, and the chevron keeps the top right corner.
+  Clicking the text expands the summary and the link chips; a row with neither is plain text, with no chevron and nothing to expand.
+  The chips are 36px `--gray-100` pills with a lucide icon per link type, `--navy-600` on hover.
 
 ### Status tabs + pagination (Projects / Gallery)
 - `UnderlineTabs`: an uppercase label in a 76px rail, then text tabs with a gray count; the active tab is `--ink` 600 on a 2px `--navy-600` underline, idle tabs `--gray-500`.

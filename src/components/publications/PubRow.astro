@@ -1,5 +1,6 @@
 ---
-// One publication in the year-grouped list: meta line, title, authors and area
+// One publication in the year-grouped list: meta line (type, short and full venue,
+// date), title, authors and area
 // chips on a button that expands the summary and link chips; a figure thumbnail
 // on the right. The row's id is the paper's deep-link target (#pub-<id>).
 import AreaChip from '../ui/AreaChip.astro';
@@ -8,7 +9,7 @@ import Icon from '../ui/Icon.astro';
 import FigureButton from './FigureButton.astro';
 import LinkChips from './LinkChips.astro';
 import { getUi, type Area, type Publication } from '../../lib/content';
-import { formatMonthName } from '../../lib/format';
+import { formatMonthName, shortVenue } from '../../lib/format';
 
 interface Props {
   publication: Publication;
@@ -23,7 +24,8 @@ const ui = await getUi();
 const areaOrder = [...areas.keys()];
 const areaCodes = [...pub.areas].sort((a, b) => areaOrder.indexOf(a) - areaOrder.indexOf(b));
 const areaLabels = areaCodes.map((code) => areas.get(code)?.label ?? code);
-const haystack = [pub.title, pub.authors.join(', '), pub.venue, ...areaLabels].join(' ').toLowerCase();
+const venueShort = shortVenue(pub);
+const haystack = [pub.title, pub.authors.join(', '), pub.venue, venueShort ?? '', ...areaLabels].join(' ').toLowerCase();
 const detailsId = `pub-${pub.id}-details`;
 // A row expands only when it has a summary or links to show.
 const hasDetails = Boolean(pub.summary) || pub.links.length > 0;
@@ -35,10 +37,14 @@ const headProps = hasDetails ? ({ type: 'button', 'aria-expanded': 'false', 'ari
   <div class="grid">
     <Head class:list={['toggle', { static: !hasDetails }]} {...headProps}>
       <span class="meta">
-        <Badge tone={pub.type === 'patent' ? 'accent' : 'neutral'}>{ui.publicationTypes[pub.type]}</Badge>
-        <span class="venue">{pub.venue}</span>
-        <span class="date">{formatMonthName(pub.month, pub.year)}</span>
-        {pub.selected && <Badge tone="accent">{labels.selectedBadge}</Badge>}
+        {/* Flows like text, so a long venue wraps in place; the spaces between the parts are where it may break */}
+        <span class="meta-text">
+          <Badge tone={pub.type === 'patent' ? 'accent' : 'neutral'}>{ui.publicationTypes[pub.type]}</Badge>{' '}
+          {venueShort && <span class="venue-short">{venueShort}</span>}{' '}
+          <span class="venue">{pub.venue}</span>{' '}
+          <span class="date">{formatMonthName(pub.month, pub.year)}</span>{' '}
+          {pub.selected && <Badge tone="accent">{labels.selectedBadge}</Badge>}
+        </span>
         {hasDetails && <span class="caret"><Icon name="chevron-down" size={14} /></span>}
       </span>
       <span class="title">{pub.title}</span>
@@ -116,21 +122,39 @@ const headProps = hasDetails ? ({ type: 'button', 'aria-expanded': 'false', 'ari
     cursor: default;
   }
 
+  /* The chevron keeps the top right corner; the text wraps in the space left of it */
   .meta {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-2);
   }
 
-  .venue {
+  .meta-text {
+    flex: 1;
+    min-width: 0;
     font: 500 var(--fs-meta) / 1.5 var(--font-sans);
     color: var(--gray-700);
   }
 
+  .meta-text > * {
+    margin-inline-end: var(--space-1);
+  }
+
+  .meta-text :global(.badge) {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .venue-short {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
   .date {
-    font: 400 var(--fs-meta) / 1.5 var(--font-sans);
+    font-weight: 400;
     color: var(--gray-500);
+    white-space: nowrap;
   }
 
   .caret {
@@ -140,7 +164,6 @@ const headProps = hasDetails ? ({ type: 'button', 'aria-expanded': 'false', 'ari
     justify-content: center;
     width: 28px;
     height: 28px;
-    margin-left: auto;
     border-radius: var(--radius-full);
     background: var(--gray-100);
     color: var(--gray-500);
