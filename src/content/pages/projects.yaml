@@ -1,11 +1,11 @@
-# Wording of the Projects page (/research/projects/).
+# Wording of the Main Projects page (/research/projects/).
 # The projects themselves are in src/content/projects/.
 
 page: projects
-title: Projects # browser tab title
+title: Main Projects # browser tab title
 
 hero:
-  title: Projects
+  title: Main Projects
   # {total} and {ongoing} are replaced with the counts.
   countLine: "{total} projects · {ongoing} ongoing"
 

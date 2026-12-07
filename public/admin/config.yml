@@ -148,7 +148,7 @@ collections:
           - { name: alt, label: Alt text, widget: string, required: false, hint: 'One sentence describing what the figure shows; required once an image is set.' }
 
   - name: projects
-    label: Projects
+    label: Main Projects
     label_singular: Project
     icon: work
     description: Funded research projects, newest start date first on the site.
@@ -599,8 +599,8 @@ collections:
       - { name: link, label: Link, widget: string, required: false, pattern: ['^(https?://|/|#|mailto:)', 'Link must start with "/", "#", "http(s)://" or "mailto:"'], hint: 'Where the notice leads, e.g. /contact/ or an https:// URL.' }
 
   - name: news
-    label: News
-    label_singular: News item
+    label: Highlights
+    label_singular: Highlight
     icon: newspaper
     description: The home page's Highlights feed; write the item, or point at a publication or project.
     folder: src/content/news

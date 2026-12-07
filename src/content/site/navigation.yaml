@@ -20,7 +20,7 @@ items:
     children:
       - label: Publications
         href: /research/publications/
-      - label: Projects
+      - label: Main Projects
         href: /research/projects/
 
   - label: Team

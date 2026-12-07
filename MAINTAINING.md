@@ -30,7 +30,7 @@
 | Our Vision | `/about/vision/` | `pages/vision.yaml` + long text in `prose/vision/` |
 | Research Areas | `/about/research-areas/` | `research-areas/` (papers linked from `publications/`) |
 | Publications | `/research/publications/` | `publications/`, tags from `taxonomy/areas.yaml` |
-| Projects | `/research/projects/` | `projects/` (papers linked from `publications/`) |
+| Main Projects | `/research/projects/` | `projects/` (papers linked from `publications/`) |
 | PI & Staffs | `/team/professor/` | `team/pi_and_staff/` |
 | Team | `/team/` (`#current`, `#interns`, `#alumni`) | `team/current/`, `team/interns/`, `team/alumni/` |
 | Gallery | `/gallery/` | `gallery/` |
@@ -140,12 +140,15 @@ If you're unsure which field takes what, copy the "Ask Claude" prompt below.
   > Add the 2026 New Year party photos to Gallery as event. Date 2026-01-02.
 
 ### 3-5. Post news (Home Highlights)
-- **News** = awards, grants, paper accepts, media mentions. The home page's Highlights list shows the newest items.
+- **Highlights** = awards, grants, paper accepts, media mentions.
+  The home page's Highlights list shows the newest items.
+  The web admin calls the collection Highlights; its files are in `news/`.
 - Files: `src/content/news/` — **copy `_template.yaml`**. Required: kind (`paper`/`award`/`grant`/`media`), date. Then either write `title` (+ optional `meta`, `link`) yourself, or point at an existing entry with `publication: <id>` or `project: <id>` and its title and link are used automatically.
 - **Ask Claude**:
-  > Add a "Best Paper Award" item to News. Date today, kind award.
+  > Add a "Best Paper Award" item to Highlights.
+  > Date today, kind award.
 
-### 3-6. Add a project (Projects)
+### 3-6. Add a project (Main Projects)
 - Files: `src/content/projects/` — one file per project. **Copy `_template.yaml`** and name it with a short id (`uam-safety.yaml`).
 - Required: title, status (`ongoing`/`done`), agency, start and end (`2026-03`; the planned end for an ongoing project), role, overview.
 - `papers` lists publication ids (file names from 3-1); their title, venue and year are pulled in automatically and link to the paper. `[]` if none yet. A wrong id stops the build.
