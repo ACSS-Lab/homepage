@@ -202,6 +202,7 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 ### Page banner + section tabs
 - Every page except Home and Contact opens with a dark banner (`PageHero`): `--navy-900` + `--stripe-dark`, centered `--fs-display` title.
 - Under the title sits a segmented pill (`HeroTabs`) listing the sibling pages of the current menu section — it is generated from `navigation.yaml`, not authored per page. Current tab: white pill, `--navy-900` text. A grouped tab opens a rounded dropdown (`--radius-lg`, `--shadow-lg`) on hover/focus, with optional counts.
+- Publications, Main Projects and Gallery close the banner with a centered count line (`--fs-sm`, `--on-dark-muted`) whose parts are separated by ` | `; the wording is `hero.countLine` in the page's file.
 
 - **Tall variant** (Our Vision): more padding plus `--scrim-hero`, carrying a lede and two text columns with CTAs (one column below `md`).
   Its headline types itself in a loop (intro word, then the headline, italics preserved); a hidden copy of the headline reserves its height at every width, and under `prefers-reduced-motion` the static headline is shown.

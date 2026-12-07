@@ -7,7 +7,7 @@ title: Publications # browser tab title
 hero:
   title: Publications
   # {accepted} = books + journal + conference papers, {preprints} = preprints. Replaced with the counts.
-  countLine: "{accepted} accepted · {preprints} preprints"
+  countLine: "{accepted} accepted | {preprints} preprints"
 
 pageSize: 6 # rows loaded at a time while scrolling (2-20)
 

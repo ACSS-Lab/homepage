@@ -7,7 +7,7 @@ title: Gallery # browser tab title
 hero:
   title: Gallery
   # {posts} and {photos} are replaced with the counts.
-  countLine: "{posts} posts · {photos} photos"
+  countLine: "{posts} posts | {photos} photos"
 
 perPage: 8 # posts per page (4-16)
 showTags: true # show tag chips on the cards
