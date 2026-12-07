@@ -1,0 +1,34 @@
+#!/bin/sh
+# Keeps files that .gitignore lists (node_modules/, dist/, .env, ...) out of every commit.
+# `git add -f` stages such files even though they are ignored. This hook takes them back
+# out of the commit and says so; the files stay on disk and the rest of the commit goes ahead.
+# `npm install` turns the hook on through scripts/install-hooks.mjs (core.hooksPath = .githooks).
+# `npm run guard` reports the same files if a commit got past the hook.
+
+ignored=$(git ls-files --cached --ignored --exclude-standard)
+[ -z "$ignored" ] && exit 0
+
+if ! git ls-files -z --cached --ignored --exclude-standard | git update-index --force-remove -z --stdin; then
+  echo "pre-commit: could not take the files that .gitignore lists out of this commit. Commit stopped." >&2
+  exit 1
+fi
+
+{
+  echo "pre-commit: left these out of the commit because .gitignore lists them:"
+  printf '%s\n' "$ignored" | awk -F/ '
+    { count[$1]++; if (NF > 1) folder[$1] = 1 }
+    END { for (name in count) printf "  %s%s  %d file(s)\n", name, (folder[name] ? "/" : ""), count[name] }
+  ' | sort
+  echo "They stay on your disk. Stage changes with \"git add -A\", never with \"git add -f\"."
+} >&2
+
+# Git decides whether there is anything to commit before it runs this hook, so a commit that
+# held nothing else would now be recorded empty. Stop it instead; a merge being concluded may
+# legitimately match HEAD and goes ahead.
+if git rev-parse -q --verify HEAD >/dev/null && ! git rev-parse -q --verify MERGE_HEAD >/dev/null && git diff --cached --quiet HEAD; then
+  echo "pre-commit: nothing else was staged, so no commit was made." >&2
+  exit 1
+fi
+
+echo "pre-commit: the rest of your commit goes ahead unchanged." >&2
+exit 0

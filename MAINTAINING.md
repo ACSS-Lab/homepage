@@ -242,6 +242,11 @@ git push
 git checkout dev
 ```
 
+Stage with `git add -A` as shown, never with `git add -f` or `git add --force`.
+The `-f` option also stages `node_modules/` and `dist/`, tens of thousands of generated files that `.gitignore` keeps out of the repository on purpose.
+As a safety net, `npm install` turns on a commit check (`.githooks/pre-commit`) that takes such files back out of your commit and prints which ones it left out; your own changes are committed as usual.
+If `git add` says a path is ignored and suggests `-f`, do not follow the hint; the path is not meant to be committed.
+
 **Development work** (new features, design changes, anything under `src/` other than `src/content/`): a pull request is the rule.
 Create a branch from `dev`, push it, and open a pull request into `dev` on GitHub.
 Name the branch `feat/<short-name>` in lowercase with hyphens, for example `feat/mobile-nav`; `feat` is the only prefix, also for fixes, and the name has no parentheses.
@@ -261,7 +266,8 @@ When you work with Claude, tell it which branch you are on; its own rules in `CL
   Clear your browser cache.
 - **The build failed (a red X on GitHub)** → usually a missing required field, a mistyped option, or an id that points at a file that doesn't exist. The error names the file. Copy it to Claude:
   > Fix this build error: `paste error message`
-- **`npm run guard` failed** → a project rule was broken in code (a hand-drawn icon, a color outside `tokens.css`, ...). The message says which file and rule.
+- **`npm run guard` failed**: a project rule was broken, in code (a hand-drawn icon, a color outside `tokens.css`, ...) or in the files (an image no content mentions, a folder such as `node_modules/` that is tracked although `.gitignore` lists it).
+  The message says which file and rule, and how to fix it.
 - **Admin login fails**: the token has expired or lacks Contents read and write on `ACSS-Lab/homepage`; make a new one (section 2-1) and sign in again, and confirm with the current admin that you're a GitHub collaborator.
   Red text on the login screen means `public/admin/config.yml` has an error; ask Claude.
 - **Posted something wrong** → tell Claude "revert my last change" to restore the previous state.

@@ -12,7 +12,9 @@
 //   - The `template: true` marker that hides a _template.yaml from the web admin stays there.
 //   - Every YAML file under src/content parses, templates included (the web admin reads them all).
 //   - The research-area options of the web admin list exactly the codes of the taxonomy.
+//   - No file that .gitignore lists is tracked by git (node_modules/, dist/, ...).
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -194,6 +196,23 @@ for (const path of mediaFiles) {
   const poster = /\.(jpg|webp)$/.test(name) && referenced(name.replace(/\.(jpg|webp)$/, '.mp4'));
   if (!referenced(name) && !poster) {
     violations.push({ rule: 'Media file not referenced by any content file. Remove it or point a field at /images/... (it would ship unused).', where: relative(root, path), line: '' });
+  }
+}
+
+// Files that .gitignore lists must not be tracked. `git add -f` gets them into a commit anyway;
+// the pre-commit hook (.githooks/pre-commit) stops that where it is installed, and this is the net behind it.
+// Reported once per top-level entry, since node_modules/ alone is tens of thousands of files.
+if (existsSync(join(root, '.git'))) {
+  try {
+    const tracked = execFileSync('git', ['ls-files', '-z', '--cached', '--ignored', '--exclude-standard'], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
+      .split('\0')
+      .filter(Boolean);
+    for (const [entry, files] of Map.groupBy(tracked, (file) => file.split('/')[0])) {
+      const where = files.some((file) => file.includes('/')) ? `${entry}/` : entry;
+      violations.push({ rule: 'Tracked by git although .gitignore lists it. Run: git rm -r --cached <path>, then commit (the files stay on disk). Never stage with "git add -f".', where, line: `${files.length} file(s)` });
+    }
+  } catch (error) {
+    violations.push({ rule: 'Could not ask git which tracked files .gitignore lists.', where: '.gitignore', line: String(error.message).split('\n')[0] });
   }
 }
 

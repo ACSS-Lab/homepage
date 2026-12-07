@@ -12,7 +12,8 @@
     "check": "astro check",
     "guard": "node scripts/guard.mjs",
     "responsive": "node scripts/check-responsive.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "prepare": "node scripts/install-hooks.mjs"
   },
   "dependencies": {
     "@lucide/astro": "1.47.0",

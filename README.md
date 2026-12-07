@@ -42,12 +42,14 @@ nvm use && npm run dev      # local preview at http://localhost:4321
 nvm use && npm run build    # static build into dist/ (includes the content schema check)
 nvm use && npm run preview  # serve the build output
 nvm use && npm run check    # type check
-nvm use && npm run guard    # project rules (lucide-only icons, colors only in tokens.css, content via src/lib/content.ts, no CDNs, media through Figure and within the file rules)
+nvm use && npm run guard    # project rules (lucide-only icons, colors only in tokens.css, content via src/lib/content.ts, no CDNs, media through Figure and within the file rules, no tracked file that .gitignore lists)
 nvm use && npm run responsive  # after a build: every page at 360/768/1024/1440px must fit its viewport
 ```
 
 The web admin is `/admin/` on the preview server; the dev server reloads it on every content save, so test it after a build with `npm run preview`.
 Before opening a pull request, `nvm use && npm run build`, `nvm use && npm run check` and `nvm use && npm run guard` must pass.
+`npm install` also turns on the commit hook in [.githooks/pre-commit](.githooks/pre-commit) (through the `prepare` script, [scripts/install-hooks.mjs](scripts/install-hooks.mjs)).
+The hook takes files that `.gitignore` lists, such as `node_modules/` and `dist/`, back out of a commit when `git add -f` staged them; `npm run guard` fails if one is tracked anyway.
 When the design or the content model changes, update `DESIGN.md`, `MAINTAINING.md` or the affected `_template.yaml` in the same change.
 
 ### Branches
