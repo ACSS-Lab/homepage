@@ -26,7 +26,7 @@ highlights:
   count: 6 # how many news items the list shows (3-6)
   link:
     label: Go to Research
-    href: /about/research-areas/
+    href: /research/publications/
   # Label on the left of each row, by news kind
   kinds:
     paper: PAPER
