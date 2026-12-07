@@ -45,14 +45,14 @@ sections:
       en: A Layperson's Introduction
       ko: 비전문가를 위한 소개
     figure:
-      # image: /images/vision/layperson.jpg   (3:4; add once the file exists)
-      alt: An intersection shared by pedestrians, cyclists and vehicles
-      caption: Fig 1.
+      image: /images/vision/layperson.webp # 3:4
+      alt: A delivery robot on a campus path behind a cyclist, with a shaded fan for the cyclist's possible motions, dashed gray lines for the robot's candidate plans and a green arrow for the chosen route to its destination
+      caption: Fig 1. A delivery robot meets a cyclist on a campus path. The cyclist's next move is uncertain, so the robot considers the range of possible motions, compares candidate plans, and chooses one that reaches its destination safely.
   - id: technical
     heading:
       en: Some Technical Background
       ko: 기술적 배경
     figure:
-      # image: /images/vision/technical.jpg   (3:4; add once the file exists)
-      alt: The spectrum between model-based and model-free methods
-      caption: Fig 2.
+      image: /images/vision/technical.webp # 3:4
+      alt: Diagram of model-based methods (structure and analysis) and model-free methods (generalizability) as a spectrum of approaches feeding a planning and control block with constraints and verification, which exchanges observations and actions with a physical system under uncertainty
+      caption: Fig 2. The spectrum between model-based methods, which bring structure and analysis, and model-free methods, which bring generalizability. Both feed a planning and control loop with constraints and verification, aiming at reliable autonomy for physical systems under uncertainty.
