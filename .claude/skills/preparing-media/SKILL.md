@@ -50,5 +50,6 @@ A photo uploaded through the web admin (`/admin/`) is converted to WebP and shru
    Without ffmpeg, point the user to a GIF-to-MP4 converter such as ezgif.com and ask for the resulting `.mp4`.
    Optional but recommended: a same-named `.jpg` or `.webp` next to the `.mp4` (the first frame works) is shown until the loop plays and whenever the visitor prefers reduced motion.
 4. Copy the file into place and set the field in the content file (publication figures also need `alt`).
+   A vision figure needs `alt` and takes an optional `caption` written as an `en:` / `ko:` pair.
 5. Run `nvm use && npm run guard` and `nvm use && npm run build`; both name the file when something is wrong.
 6. Content-only change: commit on `dev` with the content file and the media file together.

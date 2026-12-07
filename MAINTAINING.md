@@ -184,7 +184,10 @@ If you're unsure which field takes what, copy the "Ask Claude" prompt below.
 ### 3-10. Change the wording on a page
 - **Page text** — `src/content/pages/<page>.yaml` (e.g. `professor.yaml`): the page's titles, section names and labels. Lists of items (people, publications, ...) are not here; they come from their own folders.
 - **Long text** (the paragraphs on Our Vision) is Markdown, one file per language: `src/content/prose/<page>/<section>/en.md` and `ko.md`. Write paragraphs separated by a blank line; `**bold**` and `*italic*` work. Both languages are required — the build stops if one is missing.
-- Bilingual fields in YAML are written as `en:` / `ko:` pairs. In a headline, `*word*` sets the word in italics.
+- Bilingual fields in YAML are written as `en:` / `ko:` pairs.
+  In a headline, `*word*` sets the word in italics.
+- **Our Vision figures** (`pages/vision.yaml`, `figure` under each section): `image` is the path of a 3:4 file in `src/assets/images/vision/`, `alt` is one English sentence describing the picture, and `caption` is an `en:` / `ko:` pair shown under the figure in the visitor's language.
+  Leave `caption` out for a figure without one; when it is there, both languages are required.
 - Short labels shared by many pages ("E-mail", "Homepage", screen-reader labels) are in `src/content/site/ui.yaml`.
 - **Home hero background** (`pages/home.yaml`, `hero.background`): put an image or a short silent `.mp4` loop at `src/assets/images/home/hero.jpg` or `hero.mp4` and set `background: /images/home/hero.mp4`.
   With a loop, a same-named `hero.jpg` (or `hero.webp`) next to it is shown until it plays.

@@ -55,7 +55,12 @@ const sections = await Promise.all(
 
               <Fragment slot="figure">
                 <Figure class="figure" src={section.figure.image} alt={section.figure.alt} preset="visionFigure" />
-                {section.figure.caption && <p class="caption">{section.figure.caption}</p>}
+                {section.figure.caption && (
+                  <>
+                    <p class="caption" data-lang="en">{section.figure.caption.en}</p>
+                    <p class="caption" data-lang="ko" lang="ko">{section.figure.caption.ko}</p>
+                  </>
+                )}
               </Fragment>
             </EditorialRow>
           </section>
@@ -136,6 +141,11 @@ const sections = await Promise.all(
     color: var(--gray-500);
     text-wrap: pretty;
   }
+
+  .caption[lang='ko'] {
+    line-height: 1.7;
+  }
+
   @media (max-width: 1023px) {
     .columns {
       gap: var(--space-8);
