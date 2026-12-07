@@ -19,7 +19,7 @@ subs:
       ko: 한 step의 예측이 정확하더라도 긴 rollout에서 신뢰성이 유지되는 것은 아닙니다. 제어 입력이 있는 nonlinear 시스템에서는 입력 변화가 미래의 상태 변화에 미치는 영향도 모델에 반영해야 합니다.
     goal:
       en: Develop compact, physics-informed models of nonlinear systems that support reliable long-horizon prediction and account for control inputs. Current methods of investigation include generator-based Koopman learning, random Fourier features, and signature-parameterized Koopman control families.
-      ko: Nonlinear 시스템을 위한 compact한 physics-informed 모델을 개발합니다. 이 모델은 신뢰할 수 있는 long-horizon 예측을 지원하고 제어 입력을 반영합니다. 현재 검토 중인 방법에는 generator-based Koopman learning, random Fourier features, signature-parameterized Koopman control family가 있습니다.
+      ko: Nonlinear 시스템을 위한 compact한 physics-informed 모델을 개발합니다. 신뢰할 수 있는 long-horizon 예측이 가능하고 제어 입력을 반영하는 모델을 목표로 합니다. 현재 검토 중인 방법은 generator-based Koopman learning, random Fourier features, signature-parameterized Koopman control family입니다.
     applications:
       - Nonlinear dynamics modeling
       - Long-horizon prediction

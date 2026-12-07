@@ -4,10 +4,10 @@ subs:
   - title: Safety vs. Multimodality in Generative AI Planning
     problem:
       en: In robot planning problems, generative AI methods (diffusion models, flow-matching, etc.) can represent multimodal behaviors (e.g., a robot arm picking up a cup in multiple different positions). However, this flexibility conflicts inherently with safety, stability, and related guarantees crucial to closed-loop control.
-      ko: '로봇 planning 문제에서 generative AI 기법(diffusion model, flow-matching 등)은 multimodal한 행동을 표현할 수 있습니다(예: 로봇 팔이 컵을 여러 다른 위치에서 집는 경우). 그러나 이러한 유연성은 closed-loop control에서 핵심적인 safety, stability 및 관련 보장과 본질적으로 충돌합니다.'
+      ko: '로봇 planning 문제에서 generative AI 기법(diffusion model, flow-matching 등)은 multimodal한 행동을 표현할 수 있습니다(예: 로봇 팔이 컵을 여러 다른 위치에서 집는 경우). 그러나 이런 유연성은 closed-loop control에서 핵심적인 safety, stability 및 관련 보장과 본질적으로 충돌합니다.'
     goal:
       en: Develop generative AI-based planning algorithms for autonomous (robotic) agents that fundamentally encode safety/stability constraints without losing multimodal flexibility. Current methods of investigation include designing hierarchical safety filters and distributional control formulations, including control barrier functions and selective contraction.
-      ko: 자율(로봇) 에이전트를 위한 generative AI 기반 planning 알고리즘을 개발합니다. multimodal한 유연성을 잃지 않으면서 safety/stability 제약을 근본적으로 내재화하는 알고리즘입니다. 현재 검토 중인 방법에는 hierarchical safety filter 설계와 distributional control 정식화가 있습니다. 여기에는 control barrier function과 selective contraction이 포함됩니다.
+      ko: 자율(로봇) 에이전트를 위해, multimodal한 유연성을 잃지 않으면서 safety/stability 제약을 근본적으로 내재화하는 generative AI 기반 planning 알고리즘을 개발합니다. 현재는 control barrier function과 selective contraction을 포함해 hierarchical safety filter 설계와 distributional control 정식화를 검토하고 있습니다.
     applications:
       - Generative AI for robotics
       - Diffusion/Flow-matching
@@ -16,7 +16,7 @@ subs:
   - title: Dynamically-Feasible & Execution-Aligned Planning
     problem:
       en: Safety constraints imposed on a generated trajectory do not ensure that a robot can physically follow it. Differences between sampling dynamics and execution dynamics can also make real-time replanning and feedback corrections inconsistent with learned motions.
-      ko: 생성된 trajectory에 부과된 safety 제약만으로는 로봇이 이를 물리적으로 따라갈 수 있다고 보장할 수 없습니다. sampling dynamics와 execution dynamics의 차이로 인해 실시간 replanning과 feedback 보정이 학습된 움직임과 일관되지 않을 수도 있습니다.
+      ko: 생성된 trajectory에 부과된 safety 제약만으로는 로봇이 그 trajectory를 물리적으로 따라갈 수 있다고 보장할 수 없습니다. Sampling dynamics와 execution dynamics가 달라 실시간 replanning과 feedback 보정이 학습된 움직임과 어긋날 수도 있습니다.
     goal:
       en: Develop generative planning algorithms that preserve dynamic feasibility and align trajectory generation with physical execution. Current methods of investigation include execution-aligned streaming flow policies and graph-guided planning with data-supported local trajectory generation.
       ko: Dynamic feasibility를 유지하고 trajectory 생성과 물리적 실행을 일치시키는 generative planning 알고리즘을 개발합니다. 현재 검토 중인 방법에는 execution-aligned streaming flow policy와 데이터로 뒷받침되는 local trajectory 생성을 활용한 graph-guided planning이 있습니다.
