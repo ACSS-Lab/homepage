@@ -72,8 +72,7 @@
 /* Textures */
 --ph:          repeating-linear-gradient(135deg,#EDEFF2 0 9px,#E4E8EC 9px 18px);  /* image placeholder */
 --ph-dark:     repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 10px,rgba(255,255,255,.035) 10px 20px);
---stripe-dark: repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,rgba(255,255,255,.015) 14px 28px);  /* dark hero overlay */
---scrim-hero:  linear-gradient(180deg,rgba(10,27,61,.72) 0%,rgba(10,27,61,.88) 55%,rgba(10,27,61,.97) 100%);  /* tall hero: keeps text readable over a background image */
+--scrim-hero:  linear-gradient(180deg,rgba(10,27,61,.72) 0%,rgba(10,27,61,.88) 55%,rgba(10,27,61,.97) 100%);  /* home hero: keeps text readable over a background image */
 --overlay:         rgba(10,27,61,.72);  /* page dimmed behind a modal */
 --overlay-dark:    rgba(6,14,32,.92);   /* full-screen photo viewer */
 --glass:           rgba(255,255,255,.9); /* frosted chip over imagery */
@@ -144,7 +143,7 @@
 ### Per-page density
 - **Home**: at `xl` and above one desktop screen (min height 1170px): a navy hero that fills the space above a white band.
   Hero: headline + lede + CTA bottom-left, a floating Notice card bottom-right.
-  Behind it an optional full-bleed image or silent loop (`hero.background`, the one place a loop may fill a screen) under `--scrim-hero`; until one exists, plain `--stripe-dark`.
+  Behind it an optional full-bleed image or silent loop (`hero.background`, the one place a loop may fill a screen) under `--scrim-hero`; until one exists, solid `--navy-900`.
   Band: the Highlights feed (dense rows) on the left, a 16:9 gallery carousel (512px) on the right.
   Below `xl` the screen unstacks: hero (headline, lede, CTA), the notice card full width, then Highlights and the gallery one under the other; below `md` the feed drops its meta column.
 - **Publications**: filter chips + publication **list rows** (title, authors, venue, year). Don't turn these into cards.
@@ -200,11 +199,11 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 - **Dropdown on mouseover and on keyboard focus.** Full keyboard operation: Tab/Enter, arrows to move through a menu, Esc to close it.
 
 ### Page banner + section tabs
-- Every page except Home and Contact opens with a dark banner (`PageHero`): `--navy-900` + `--stripe-dark`, centered `--fs-display` title.
+- Every page except Home and Contact opens with a dark banner (`PageHero`): solid `--navy-900`, centered `--fs-display` title.
 - Under the title sits a segmented pill (`HeroTabs`) listing the sibling pages of the current menu section — it is generated from `navigation.yaml`, not authored per page. Current tab: white pill, `--navy-900` text. A grouped tab opens a rounded dropdown (`--radius-lg`, `--shadow-lg`) on hover/focus, with optional counts.
 - Publications, Main Projects and Gallery close the banner with a centered count line (`--fs-sm`, `--on-dark-muted`) whose parts are separated by ` | `; the wording is `hero.countLine` in the page's file.
 
-- **Tall variant** (Our Vision): more padding plus `--scrim-hero`, carrying a lede and two text columns with CTAs (one column below `md`).
+- **Tall variant** (Our Vision): more padding, carrying a lede and two text columns with CTAs (one column below `md`).
   Its headline types itself in a loop (intro word, then the headline, italics preserved); a hidden copy of the headline reserves its height at every width, and under `prefers-reduced-motion` the static headline is shown.
 
 ### Image card picker + detail panel (Research Areas)

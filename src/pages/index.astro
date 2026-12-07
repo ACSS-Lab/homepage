@@ -16,13 +16,11 @@ const headlineLines = hero.headline.split('\n');
   <div class="screen">
     <section class="hero">
       {
-        hero.background ? (
+        hero.background && (
           <>
             <Figure class="bg" src={hero.background} alt="" preset="homeHero" priority preload="auto" />
             <div class="scrim" />
           </>
-        ) : (
-          <div class="stripes" />
         )
       }
 
@@ -69,16 +67,11 @@ const headlineLines = hero.headline.split('\n');
     background: var(--navy-900);
   }
 
-  /* Background layers: the media (or the stripes until it exists) and, over media, the scrim that keeps the text readable */
-  .stripes,
+  /* Background layers: the media (solid navy until it exists) and, over it, the scrim that keeps the text readable */
   .bg,
   .scrim {
     position: absolute;
     inset: 0;
-  }
-
-  .stripes {
-    background: var(--stripe-dark);
   }
 
   .scrim {
@@ -168,7 +161,6 @@ const headlineLines = hero.headline.split('\n');
       padding: calc(var(--header-h) + var(--space-8)) var(--space-12) var(--space-12);
     }
 
-    .stripes,
     .bg,
     .scrim {
       pointer-events: none;
