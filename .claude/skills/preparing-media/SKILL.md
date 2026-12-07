@@ -42,6 +42,18 @@ A photo uploaded through the web admin (`/admin/`) is converted to WebP and shru
    sips -Z 2048 photo.jpg
    ```
    Convert HEIC or PNG screenshots the same way with `sips -s format jpeg in.heic --out out.jpg`.
+   For WebP, when `cwebp` is not installed, use the `sharp` that Astro already brings in, from the repository root:
+   ```bash
+   nvm use && node -e "require('sharp')('in.png').webp({ quality: 95 }).toFile('out.webp')"
+   ```
+   Keep the quality high; the build re-encodes every image anyway.
+   A diagram with text or borders near its edge must match the slot's shape exactly, because a slot crops whatever sticks out.
+   Check the size with `sips -g pixelWidth -g pixelHeight in.png`, work out the height the slot's shape needs for that width (for 3:4, width x 4 / 3), and pad the difference instead of letting the slot crop it:
+   ```bash
+   nvm use && node -e "require('sharp')('in.png').extend({ top: 18, bottom: 19, extendWith: 'copy' }).webp({ quality: 95 }).toFile('out.webp')"
+   ```
+   This example pads a 1100x1430 diagram to 1100x1467; `extendWith: 'copy'` repeats the edge rows, so the padding matches the background.
+   A photo or a full-bleed illustration needs no padding; the crop only trims its margins.
 3. For an animation, make a short silent H.264 loop.
    With ffmpeg installed:
    ```bash
@@ -50,5 +62,6 @@ A photo uploaded through the web admin (`/admin/`) is converted to WebP and shru
    Without ffmpeg, point the user to a GIF-to-MP4 converter such as ezgif.com and ask for the resulting `.mp4`.
    Optional but recommended: a same-named `.jpg` or `.webp` next to the `.mp4` (the first frame works) is shown until the loop plays and whenever the visitor prefers reduced motion.
 4. Copy the file into place and set the field in the content file (publication figures also need `alt`).
+   A vision figure needs `alt` and takes an optional `caption` written as an `en:` / `ko:` pair.
 5. Run `nvm use && npm run guard` and `nvm use && npm run build`; both name the file when something is wrong.
 6. Content-only change: commit on `dev` with the content file and the media file together.

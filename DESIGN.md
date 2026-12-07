@@ -232,7 +232,7 @@ Card grids that share a column with a sidebar (Team, PI & Staffs) do not use a b
 - `Badge`: `--radius-full`, `--fs-caption` 500. Tones: `solid` (`--navy-600` fill, white, 600), `accent` (`--navy-100` / `--navy-700`), `neutral` (`--gray-100` / `--gray-700`), `muted` (`--gray-100` / `--gray-500`).
 
 ### Editorial row (long-form text)
-- Three columns: a 180px label rail, prose capped at `--container-narrow`, and a 268px figure (3:4, `--radius-lg`) with a caption.
+- Three columns: a 180px label rail, prose capped at `--container-narrow`, and a 268px figure (3:4, `--radius-lg`) with a caption in the page's current language.
   A `--gray-300` rule on top separates rows.
   Below `lg` the label and prose share the left column with a 220px figure beside them; below `md` label, prose and figure stack, the figure centred at up to 320px.
   The template for any future long-form page.

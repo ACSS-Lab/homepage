@@ -371,7 +371,7 @@ const hero = z.object({ title: z.string() });
 const figure = z.object({
   image: imagePath.optional(),
   alt: z.string(),
-  caption: z.string().optional(),
+  caption: bilingual.optional(), // shown under the figure in the visitor's language
 });
 
 const cta = z.object({ label: z.string(), href });
