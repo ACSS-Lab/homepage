@@ -87,7 +87,7 @@ If `astro dev` shows stale or missing content after a schema change or a branch 
 - `src/components/`, `src/layouts/` and `src/pages/` are the screens.
   `src/scripts/` holds small vanilla-TypeScript behaviours, `src/lib/icons.ts` is the only file that imports lucide, `src/styles/tokens.css` holds the design tokens, `scripts/guard.mjs` implements `npm run guard` and `scripts/check-responsive.mjs` (with `scripts/browser.mjs`, a dependency-free headless Chrome driver) implements `npm run responsive`.
 - `src/assets/images/` holds photos and figures referenced from content as `/images/<folder>/<file>`; Astro optimises them at build time.
-  Until a file exists, the page shows a plain striped placeholder with no text.
+  Until a file exists, the page shows a placeholder: the gray "ACSS" wordmark (`src/assets/placeholder.svg`) for publication figures and project covers, plain stripes elsewhere.
 - The web admin is `src/pages/admin/index.astro` (Sveltia CMS bundled from npm) with its field definitions in `public/admin/config.yml`; test it with `astro preview`, never `astro dev`, and mirror schema changes with the skill `updating-admin-config`.
 - Deployment is `.github/workflows/deploy.yml`: every push to `main` runs build, check and guard, then publishes `dist/` to GitHub Pages at `acss.kaist.ac.kr`.
   The custom domain is stored in the repository's Pages settings (source "GitHub Actions"); `public/CNAME` only mirrors it and a `CNAME` at the repo root is not used.
