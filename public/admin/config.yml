@@ -368,6 +368,7 @@ collections:
       - { name: alumni, label: Alumni, widget: boolean, default: false, required: false, hint: 'Switch on once the internship is over; it moves them to the collapsed Alumni list.' }
       - { name: year, label: Year, widget: number, value_type: int, min: 2000, max: 2100, required: false, hint: 'Optional; leave empty when unknown.' }
       - { name: term, label: Term, widget: select, options: [spring, summer, fall, winter], required: false, hint: 'Optional; leave empty when unknown.' }
+      - { name: period, label: Period, widget: string, required: false, hint: 'Optional, for example "Jan 2026 - Feb 2026". Shown in place of the year and term, which still decide the order.' }
       - name: topics
         label: Topics
         widget: list

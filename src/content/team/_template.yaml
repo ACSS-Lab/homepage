@@ -8,7 +8,7 @@
 #
 # subfolder          group             extra fields
 # current/           group: member     role, joined, topics, representative
-# interns/           group: intern     kind, year, term, topics, alumni
+# interns/           group: intern     kind, year, term, period, topics, alumni
 # alumni/            group: alumni     degree, joined, graduated, note, now
 # pi_and_staff/      group: pi         title
 # pi_and_staff/      group: visiting   title, home, period
@@ -44,6 +44,7 @@ order: 1 # rarely needed: lower numbers are listed first within the same group
 # kind: undergraduate     # research | undergraduate; the sub-list on the Interns tab
 # year: 2026              # optional; leave out when unknown
 # term: spring            # optional; spring | summer | fall | winter
+# period: Jan 2026 - Feb 2026   # optional; free text shown instead of the year and term (keep year/term for the order)
 # topics:                 # optional
 #   - One line on what they worked on
 # alumni: false           # optional; true once the internship is over: moves them to the collapsed Alumni list

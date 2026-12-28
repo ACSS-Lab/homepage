@@ -1,7 +1,8 @@
 ---
 // Interns as ruled summary rows (name + Korean name / topics / term) instead of
-// cards: one titled sub-list per kind of intern. Topics, year and term are
-// optional; a row shows what the file has. Used for the current interns
+// cards: one titled sub-list per kind of intern. Topics, year, term and period
+// are optional; a row shows what the file has, and a period replaces the
+// year and term in the last column. Used for the current interns
 // and, inside the collapsed Alumni section, for the past ones.
 import type { Intern } from '../../lib/content';
 import SectionHeading from '../ui/SectionHeading.astro';
@@ -31,7 +32,7 @@ const { groups, terms, empty } = Astro.props;
                 {intern.name} {intern.nameKo && <span class="ko">{intern.nameKo}</span>}
               </span>
               <span class="topics">{intern.topics.join(' · ')}</span>
-              <span class="term">{[intern.year, intern.term && terms[intern.term]].filter(Boolean).join(' ')}</span>
+              <span class="term">{intern.period ?? [intern.year, intern.term && terms[intern.term]].filter(Boolean).join(' ')}</span>
             </li>
           ))}
         </ul>

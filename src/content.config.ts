@@ -201,6 +201,7 @@ const team = defineCollection({
       // Year, term and topics are filled in when known; a row shows only what is there.
       year: z.number().int().optional(),
       term: z.enum(['spring', 'summer', 'fall', 'winter']).optional(),
+      period: z.string().optional(), // free text; shown in place of year and term, which still decide the order
       topics: z.array(z.string()).default([]), // free text
       alumni: z.boolean().default(false), // true once the internship is over
     }),

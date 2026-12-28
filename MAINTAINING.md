@@ -115,7 +115,8 @@ If you're unsure which field takes what, copy the "Ask Claude" prompt below.
 - Photo: put a 3:4 image at `src/assets/images/team/<file name>.jpg`, then add `photo: /images/team/<file name>.jpg`.
   Until then the card shows a placeholder.
 - Required for an intern: name, kind (`research`/`undergraduate`; the sub-list they appear in).
-  Optional: year, term (`spring`/`summer`/`fall`/`winter`), topics (free-text lines); a row shows only what is filled in.
+  Optional: year, term (`spring`/`summer`/`fall`/`winter`), period (free text such as `Jan 2026 - Feb 2026`), topics (free-text lines); a row shows only what is filled in.
+  A period is shown in place of the year and term; keep the year and term as well, because they still decide the order.
 - **End of an internship**: add `alumni: true` to the intern's file (in the admin: switch **Alumni** on).
   The file stays in `interns/`; the person moves from the Interns list to the collapsed Alumni list under it.
 - **Graduation**: move their file from `current/` to `alumni/`, change `group: member` to `group: alumni`, replace `role` with `degree` (`PhD`/`MS`), add `graduated` (`2026-02`), and `now` (current affiliation) once known. The file name (and so the photo path) stays the same.
