@@ -1,13 +1,13 @@
 # Site-wide settings: lab identity and contact details.
 # Shown in the header, the footer, and the Contact page.
 
-name: Autonomous Control and Stochastic Systems Research Lab.
+name: Autonomous Control for Stochastic Systems Research Lab.
 shortName: ACSS
 affiliation: School of Electrical Engineering, KAIST
 affiliationShort: KAIST EE
 
 # One-line summary used by search engines and link previews.
-description: Autonomous Control and Stochastic Systems Research Lab at the KAIST School of Electrical Engineering.
+description: Autonomous Control for Stochastic Systems Research Lab at the KAIST School of Electrical Engineering.
 
 labEmail: acss@kaist.ac.kr
 adminEmail: acss-admins@kaist.ac.kr

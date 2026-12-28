@@ -1,6 +1,6 @@
 # ACSS homepage
 
-Website of the Autonomous Control and Stochastic Systems Research Lab (ACSS), School of Electrical Engineering, KAIST.
+Website of the Autonomous Control for Stochastic Systems Research Lab (ACSS), School of Electrical Engineering, KAIST.
 
 A static site built with [Astro](https://astro.build).
 Content (publications, members, projects, gallery, notices) lives in YAML files under `src/content/` and is validated against a schema at build time, so adding or changing content never requires touching page code.
