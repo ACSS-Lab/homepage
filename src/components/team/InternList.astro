@@ -1,8 +1,7 @@
 ---
-// Interns as ruled summary rows (name + Korean name / topics / term) instead of
-// cards: one titled sub-list per kind of intern. Topics, year, term, joined
-// and ended are optional; a row shows what the file has, and the joined and
-// ended months replace the year and term in the last column. Used for the current interns
+// Interns as ruled summary rows (name + Korean name / topics / period) instead of
+// cards: one titled sub-list per kind of intern. Topics, joined and ended are
+// optional; a row shows what the file has. Used for the current interns
 // and, inside the collapsed Alumni section, for the past ones.
 import type { Intern } from '../../lib/content';
 import { formatMonthYear } from '../../lib/format';
@@ -11,19 +10,17 @@ import SectionHeading from '../ui/SectionHeading.astro';
 interface Props {
   /** Sub-lists in display order; a kind with nobody in it is left out by the caller. */
   groups: { title: string; people: Intern[] }[];
-  /** Display names of the terms, from the page's labels. */
-  terms: Record<NonNullable<Intern['term']>, string>;
   /** The page's join-date label, e.g. `{date} -`; an end month is appended to it. */
   joined: string;
   /** Line shown when there is no group at all. */
   empty: string;
 }
 
-const { groups, terms, joined, empty } = Astro.props;
+const { groups, joined, empty } = Astro.props;
 
-// `Mar 2026 - Jun 2026`, `Mar 2026 -` while it is running, or the year and term.
-const when = (intern: Intern): string => {
-  if (!intern.joined) return [intern.year, intern.term && terms[intern.term]].filter(Boolean).join(' ');
+// `Mar 2026 - Jun 2026`, `Mar 2026 -` while it is running, or nothing without a joined month.
+const period = (intern: Intern): string => {
+  if (!intern.joined) return '';
   const start = joined.replace('{date}', formatMonthYear(intern.joined));
   return intern.ended ? `${start} ${formatMonthYear(intern.ended)}` : start;
 };
@@ -42,7 +39,7 @@ const when = (intern: Intern): string => {
                 {intern.name} {intern.nameKo && <span class="ko">{intern.nameKo}</span>}
               </span>
               <span class="topics">{intern.topics.join(' · ')}</span>
-              <span class="term">{when(intern)}</span>
+              <span class="period">{period(intern)}</span>
             </li>
           ))}
         </ul>
@@ -81,7 +78,7 @@ const when = (intern: Intern): string => {
     border-bottom: 1px solid var(--gray-300);
   }
 
-  /* Name, Korean name and term are set like the name, subtitle and aside of a PersonCard. */
+  /* Name, Korean name and period are set like the name, subtitle and aside of a PersonCard. */
   .name {
     font: 600 var(--fs-body) / 1.35 var(--font-sans);
     letter-spacing: -0.01em;
@@ -100,7 +97,7 @@ const when = (intern: Intern): string => {
     color: var(--gray-700);
   }
 
-  .term {
+  .period {
     font: 400 var(--fs-caption) / 1.4 var(--font-sans);
     color: var(--gray-500);
   }
@@ -109,7 +106,7 @@ const when = (intern: Intern): string => {
     .intern {
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas:
-        'name term'
+        'name period'
         'topics topics';
       gap: var(--space-1) var(--space-4);
     }
@@ -122,8 +119,8 @@ const when = (intern: Intern): string => {
       grid-area: topics;
     }
 
-    .term {
-      grid-area: term;
+    .period {
+      grid-area: period;
     }
   }
 </style>

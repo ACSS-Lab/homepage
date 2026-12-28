@@ -129,9 +129,9 @@ export interface Team {
   staff: Staff[];
   /** Postdocs, then Ph.D., then M.S.; longest-serving first within each role. */
   members: Member[];
-  /** Interns in the lab now; most recent term first. */
+  /** Interns in the lab now; most recently joined first. */
   interns: Intern[];
-  /** Interns whose internship is over (`alumni: true`); most recent term first. */
+  /** Interns whose internship is over (`alumni: true`); most recently joined first. */
   pastInterns: Intern[];
   /** Most recent graduates first. */
   alumni: Alumnus[];
@@ -140,7 +140,6 @@ export interface Team {
 export const ROLE_ORDER = ['postdoc', 'phd', 'ms'] as const;
 export const DEGREE_ORDER = ['PhD', 'MS'] as const;
 export const INTERN_KIND_ORDER = ['research', 'undergraduate'] as const;
-const TERM_ORDER = ['spring', 'summer', 'fall', 'winter'] as const;
 
 /** Subfolder of src/content/team/ each `group` must be filed under. */
 const TEAM_FOLDER: Record<TeamData['group'], string> = {
@@ -206,16 +205,8 @@ export async function getTeam(): Promise<Team> {
   const pis = inGroup('pi');
   if (pis.length !== 1) fail(`src/content/team/${TEAM_FOLDER.pi}/`, `expected exactly one file with "group: pi", found ${pis.length}.`);
 
-  // Newest first, by the month an internship started: `joined` when it is set,
-  // otherwise the year and the last month of the term. Interns without any date come last.
-  const internStart = (i: Intern): number => {
-    if (i.joined) {
-      const [year, month] = i.joined.split('-').map(Number);
-      return year * 12 + month;
-    }
-    return (i.year ?? 0) * 12 + (i.term ? (TERM_ORDER.indexOf(i.term) + 1) * 3 : 0);
-  };
-  const interns = sortPeople(inGroup('intern'), (i) => -internStart(i));
+  // Most recently joined first; interns without a joined month come after the dated ones.
+  const interns = sortPeople(inGroup('intern'), (i) => -Number((i.joined ?? '0').replace('-', '')));
 
   return {
     pi: pis[0],

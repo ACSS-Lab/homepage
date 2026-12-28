@@ -39,12 +39,6 @@ labels:
   # An intern's end month is written right after it.
   joined: "{date} -"
   incoming: Incoming {date}
-  # Term names for interns
-  terms:
-    spring: Spring
-    summer: Summer
-    fall: Fall
-    winter: Winter
 
 interns:
   title: Interns

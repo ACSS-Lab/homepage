@@ -198,10 +198,8 @@ const team = defineCollection({
     person.extend({
       group: z.literal('intern'),
       kind: z.enum(['research', 'undergraduate']),
-      // Year, term and topics are filled in when known; a row shows only what is there.
-      year: z.number().int().optional(),
-      term: z.enum(['spring', 'summer', 'fall', 'winter']).optional(),
-      // Exact months, shown in place of year and term; `ended` needs `joined` (checked in src/lib/content.ts).
+      // The months and topics are filled in when known; a row shows only what is there.
+      // `ended` needs `joined` (checked in src/lib/content.ts).
       joined: yearMonth.optional(),
       ended: yearMonth.optional(),
       topics: z.array(z.string()).default([]), // free text
@@ -453,7 +451,6 @@ const pages = defineCollection({
         currentAffiliation: z.string(),
         joined: z.string().includes('{date}'),
         incoming: z.string().includes('{date}'),
-        terms: z.object({ spring: z.string(), summer: z.string(), fall: z.string(), winter: z.string() }),
       }),
       interns: z.object({
         title: z.string(),

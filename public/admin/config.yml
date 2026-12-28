@@ -342,18 +342,17 @@ collections:
       editable: [create]
       hint: firstname-lastname in lowercase, e.g. gildong-hong.
       pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens, e.g. gildong-hong']
-    summary: '{{name}} ({{kind}}, {{year}} {{term}})'
+    summary: '{{name}} ({{kind}}, {{joined}})'
     thumbnail: photo
     sortable_fields:
-      fields: [year, name, kind]
-      default: { field: year, direction: descending }
+      fields: [joined, name, kind]
+      default: { field: joined, direction: descending }
     view_filters:
       - { label: Research interns, field: kind, pattern: '^research$' }
       - { label: Undergraduate interns, field: kind, pattern: '^undergraduate$' }
       - { label: Alumni, field: alumni, pattern: true }
     view_groups:
       - { label: Kind, field: kind }
-      - { label: Year, field: year }
     fields:
       - { name: group, widget: hidden, default: intern }
       - { name: name, label: Name, widget: string }
@@ -366,9 +365,7 @@ collections:
           - { label: Undergraduate intern, value: undergraduate }
         hint: The sub-list on the Interns tab.
       - { name: alumni, label: Alumni, widget: boolean, default: false, required: false, hint: 'Switch on once the internship is over; it moves them to the collapsed Alumni list.' }
-      - { name: year, label: Year, widget: number, value_type: int, min: 2000, max: 2100, required: false, hint: 'Optional; leave empty when unknown.' }
-      - { name: term, label: Term, widget: select, options: [spring, summer, fall, winter], required: false, hint: 'Optional; leave empty when unknown.' }
-      - { name: joined, label: Joined, widget: string, required: false, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Write the date as year-month, e.g. 2026-03'], hint: 'Optional; year-month, e.g. 2026-03. Shown in place of the year and term.' }
+      - { name: joined, label: Joined, widget: string, required: false, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Write the date as year-month, e.g. 2026-03'], hint: 'Optional; year-month, e.g. 2026-03; leave empty when unknown.' }
       - { name: ended, label: Ended, widget: string, required: false, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Write the date as year-month, e.g. 2026-06'], hint: 'Optional; year-month, e.g. 2026-06. Needs Joined and is not earlier than it.' }
       - name: topics
         label: Topics

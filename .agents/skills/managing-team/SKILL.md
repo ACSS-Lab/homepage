@@ -15,7 +15,7 @@ Field meanings are in `src/content/team/_template.yaml`.
 | subfolder | group | required beyond name |
 |---|---|---|
 | `current/` | `member` | `role` (postdoc, phd, ms), `joined` (YYYY-MM), `topics` (area codes; `[]` if none) |
-| `interns/` | `intern` | `kind` (research, undergraduate); optional `year`, `term` (spring, summer, fall, winter), `joined` and `ended` (year-month, shown in place of year and term; `ended` needs `joined`), `topics` (free-text lines), `alumni` |
+| `interns/` | `intern` | `kind` (research, undergraduate); optional `joined` and `ended` (year-month; `ended` needs `joined`), `topics` (free-text lines), `alumni` |
 | `alumni/` | `alumni` | `degree` (PhD, MS), `joined`, `graduated`; optional `note`, `now` |
 | `pi_and_staff/` | `pi`, `visiting`, `staff` | `title`; visiting also `home`, optional `period` |
 

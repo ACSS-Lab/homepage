@@ -92,7 +92,7 @@ const internGroups = (interns: typeof team.interns) =>
     <section class="container panel" data-tab-panel="interns" hidden>
       <div class="interns">
         <h2 class="panel-title">{page.interns.title}</h2>
-        <InternList groups={internGroups(team.interns)} terms={labels.terms} joined={labels.joined} empty={page.interns.empty} />
+        <InternList groups={internGroups(team.interns)} joined={labels.joined} empty={page.interns.empty} />
       </div>
       {
         team.pastInterns.length > 0 && (
@@ -105,7 +105,7 @@ const internGroups = (interns: typeof team.interns) =>
               </button>
             </h2>
             <div id="past-interns" hidden>
-              <InternList groups={internGroups(team.pastInterns)} terms={labels.terms} joined={labels.joined} empty={page.interns.empty} />
+              <InternList groups={internGroups(team.pastInterns)} joined={labels.joined} empty={page.interns.empty} />
             </div>
           </div>
         )
