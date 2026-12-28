@@ -191,6 +191,10 @@ export async function getTeam(): Promise<Team> {
         if (!areas.has(code)) fail(file, `topic "${code}" is not an area code in ${AREAS_FILE}.`);
       }
     }
+    if (person.group === 'intern' && person.ended) {
+      if (!person.joined) fail(file, `ended (${person.ended}) is set without joined. Add joined, or remove ended.`);
+      else if (person.ended < person.joined) fail(file, `ended (${person.ended}) is earlier than joined (${person.joined}).`);
+    }
     if (person.group === 'alumni' && person.graduated < person.joined) {
       fail(file, `graduated (${person.graduated}) is earlier than joined (${person.joined}).`);
     }
@@ -202,8 +206,16 @@ export async function getTeam(): Promise<Team> {
   const pis = inGroup('pi');
   if (pis.length !== 1) fail(`src/content/team/${TEAM_FOLDER.pi}/`, `expected exactly one file with "group: pi", found ${pis.length}.`);
 
-  // Interns without a year yet come after the dated ones.
-  const interns = sortPeople(inGroup('intern'), (i) => -(i.year ?? 0), (i) => (i.term ? -TERM_ORDER.indexOf(i.term) : 0));
+  // Newest first, by the month an internship started: `joined` when it is set,
+  // otherwise the year and the last month of the term. Interns without any date come last.
+  const internStart = (i: Intern): number => {
+    if (i.joined) {
+      const [year, month] = i.joined.split('-').map(Number);
+      return year * 12 + month;
+    }
+    return (i.year ?? 0) * 12 + (i.term ? (TERM_ORDER.indexOf(i.term) + 1) * 3 : 0);
+  };
+  const interns = sortPeople(inGroup('intern'), (i) => -internStart(i));
 
   return {
     pi: pis[0],

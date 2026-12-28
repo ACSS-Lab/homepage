@@ -1,10 +1,11 @@
 ---
 // Interns as ruled summary rows (name + Korean name / topics / term) instead of
-// cards: one titled sub-list per kind of intern. Topics, year, term and period
-// are optional; a row shows what the file has, and a period replaces the
-// year and term in the last column. Used for the current interns
+// cards: one titled sub-list per kind of intern. Topics, year, term, joined
+// and ended are optional; a row shows what the file has, and the joined and
+// ended months replace the year and term in the last column. Used for the current interns
 // and, inside the collapsed Alumni section, for the past ones.
 import type { Intern } from '../../lib/content';
+import { formatMonthYear } from '../../lib/format';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 interface Props {
@@ -12,11 +13,20 @@ interface Props {
   groups: { title: string; people: Intern[] }[];
   /** Display names of the terms, from the page's labels. */
   terms: Record<NonNullable<Intern['term']>, string>;
+  /** The page's join-date label, e.g. `{date} -`; an end month is appended to it. */
+  joined: string;
   /** Line shown when there is no group at all. */
   empty: string;
 }
 
-const { groups, terms, empty } = Astro.props;
+const { groups, terms, joined, empty } = Astro.props;
+
+// `Mar 2026 - Jun 2026`, `Mar 2026 -` while it is running, or the year and term.
+const when = (intern: Intern): string => {
+  if (!intern.joined) return [intern.year, intern.term && terms[intern.term]].filter(Boolean).join(' ');
+  const start = joined.replace('{date}', formatMonthYear(intern.joined));
+  return intern.ended ? `${start} ${formatMonthYear(intern.ended)}` : start;
+};
 ---
 
 <div class="lists">
@@ -32,7 +42,7 @@ const { groups, terms, empty } = Astro.props;
                 {intern.name} {intern.nameKo && <span class="ko">{intern.nameKo}</span>}
               </span>
               <span class="topics">{intern.topics.join(' · ')}</span>
-              <span class="term">{intern.period ?? [intern.year, intern.term && terms[intern.term]].filter(Boolean).join(' ')}</span>
+              <span class="term">{when(intern)}</span>
             </li>
           ))}
         </ul>
