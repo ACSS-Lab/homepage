@@ -1,9 +1,9 @@
-# CLAUDE.md
+# AGENTS.md
 
-Instructions for Claude working in this repository.
+Instructions for Codex working in this repository.
 The guide for the people who maintain the site is `MAINTAINING.md`; the design system is `DESIGN.md`.
 This file is loaded into every session, so it stays short: facts and rules that apply to every task.
-Procedures live in `.claude/skills/`, file-specific rules in `.claude/rules/`.
+Procedures live in `.Codex/skills/`, file-specific rules in `.Codex/rules/`.
 
 ## What this is
 
@@ -60,7 +60,7 @@ If `astro dev` shows stale or missing content after a schema change or a branch 
 
 ## Language and writing
 
-- `CLAUDE.md`, `.claude/rules/`, `.claude/skills/` and every `.md` document in this repo are written in English.
+- `AGENTS.md`, `.Codex/rules/`, `.Codex/skills/` and every `.md` document in this repo are written in English.
   So are code comments and commit messages.
 - Exceptions: content under `src/content/` (bilingual by design) and explicit Korean translations such as `.github/CONTRIBUTING.ko.md`.
 - Explain what changed and why to the user in Korean, in the conversation.
@@ -105,9 +105,9 @@ Before reporting a task as done:
    Report the results, including failures.
    Do not describe work as verified if a step was skipped.
 2. Answer these two questions in a short paragraph at the end of the reply, even when the answer is "nothing".
-   - Skill: did this task follow a multi-step procedure that will recur and that no skill in `.claude/skills/` covers, or did an existing skill miss a step?
+   - Skill: did this task follow a multi-step procedure that will recur and that no skill in `.Codex/skills/` covers, or did an existing skill miss a step?
      If so, propose the skill: name, one-line description, what it would contain.
-   - CLAUDE.md and rules: did I learn a command, convention or gotcha that every future session needs and that is not written down yet?
+   - AGENTS.md and rules: did I learn a command, convention or gotcha that every future session needs and that is not written down yet?
      If so, propose the exact lines and the file.
      If an existing line proved wrong or unnecessary, propose removing it.
    A personal preference of the user belongs in auto memory, not in these files.
