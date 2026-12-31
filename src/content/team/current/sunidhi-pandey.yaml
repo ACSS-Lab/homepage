@@ -2,6 +2,10 @@ group: member
 name: Sunidhi Pandey, Ph.D.
 role: postdoc
 joined: 2026-05
+topics:
+  - SafeCtrl
+  - GenModels
+  - AdaptCtrl
 representative: false
 email: spandey@kaist.ac.kr
 photo: /images/team/2_sunidhi.webp
